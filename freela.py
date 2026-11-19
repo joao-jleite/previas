@@ -8,6 +8,7 @@ Uso (na pasta prospeccao-previas, com PYTHONUTF8=1):
   python freela.py checar < saida.txt cruza a saída do JS com a fila; imprime NADA ou PASSAR e grava freela_passagem.json
   python freela.py pagina N           imprime o JS que devolve a página N da última leitura (quando o JS disse MAIS)
   python freela.py ignorar CHAVE motivo   não passar de novo esta mensagem (robô, saudação, item só do João já avisado)
+  python freela.py apelido "TITULO" NUMERO  a conversa aparece na lista com TITULO (nome do perfil), mas é o NUMERO da fila
   python freela.py fable              conta uma chamada ao Fable hoje; recusa acima do teto do dia
   python freela.py status             passagem atual, ignorados de hoje e Fable de hoje
 
@@ -25,6 +26,7 @@ PASTA = Path(__file__).resolve().parent
 FILA = PASTA / 'whatsapp_fila.json'
 ESTADO = PASTA / 'freela_estado.json'
 PASSAGEM = PASTA / 'freela_passagem.json'
+APELIDOS = PASTA / 'freela_apelidos.json'  # titulo normalizado -> numero; não zera na virada do dia
 TELEGRAM = PASTA / 'telegram.py'
 
 FABLE_TETO = 3  # chamadas ao Fable por dia (proposta, negociação, jogada ousada)
@@ -100,7 +102,7 @@ def contatos_fila() -> list:
         if num and num not in vistos:
             vistos.add(num)
             saida.append({'nome': c.get('nome', ''), 'numero': num, 'tipo': c.get('tipo', ''),
-                          'etapa': c.get('etapa', ''), 'status': c.get('status', '')})
+                          'etapa': c.get('etapa', ''), 'status': c.get('status', ''), 'obs': c.get('obs') or ''})
     return saida
 
 
@@ -117,6 +119,20 @@ def casar(titulo: str, previa: str, fila: list):
     if len(n) < 4:
         return None
     nj = n.replace(' ', '')
+    # Perfil comercial mostra o nome que a pessoa escolheu, não o da fila ("Mizuno | Consultor Imobiliário" x
+    # "Corretor Takahiki Mizuma", 19/11/2026: áudio de 3 min ficou 1h47 parado). Vale o apelido gravado e,
+    # na falta dele, o título citado na obs do envio ("conta comercial mostra ...").
+    num = ler_json(APELIDOS, {}).get(nj)
+    if num:
+        achado = next((c for c in fila if c['numero'][-8:] == num[-8:]), None)
+        if achado:
+            return achado
+    for c in fila:
+        # só o trecho depois de "mostra", e casando pelo começo: palavra solta ("Consultor") não basta
+        m = re.search(r'mostra\s+(.+)', c.get('obs', ''), re.I)
+        seg = norm(m.group(1)).replace(' ', '') if m else ''
+        if len(seg) >= 6 and len(nj) >= 6 and (seg.startswith(nj) or nj.startswith(seg)):
+            return c
     for c in fila:
         cn = norm(c['nome'])
         cj = cn.replace(' ', '')
@@ -171,11 +187,12 @@ def cmd_checar() -> None:
         c = casar(titulo, previa, fila)
         if c:
             passar.append({**c, 'titulo': titulo, 'hora': hora, 'previa': previa, 'chave': chave})
-        elif titulo not in e['avisados']:
+        elif chave not in e['avisados']:
             novos.append((titulo, hora, previa))
     for titulo, hora, previa in novos[:DESCONHECIDOS_POR_RODADA]:
-        telegram(f'WhatsApp comercial: conversa fora da prospecção, {titulo} às {hora}: "{previa}". Não respondi.')
-        e['avisados'].append(titulo)
+        telegram(f'WhatsApp comercial: conversa que não casei com a fila, {titulo} às {hora}: "{previa}". '
+                 'Ninguém respondeu. Se for da prospecção: python freela.py apelido "TITULO" NUMERO.')
+        e['avisados'].append(chave)
     gravar_json(ESTADO, e)
     if not passar:
         print('NADA' + (f' (avisei o João de {len(novos[:DESCONHECIDOS_POR_RODADA])} conversa(s) fora da fila)' if novos else ''))
@@ -195,6 +212,19 @@ def cmd_ignorar(chave: str, motivo: str) -> None:
     e['ignorados'][chave] = {'motivo': motivo, 'quando': datetime.now().strftime('%H:%M')}
     gravar_json(ESTADO, e)
     print(f'ignorado: {chave}')
+
+
+def cmd_apelido(titulo: str, numero: str) -> None:
+    num = digitos(numero)
+    if not any(c['numero'][-8:] == num[-8:] for c in contatos_fila()):
+        print(f'ERRO: {numero} não está na whatsapp_fila.json')
+        sys.exit(1)
+    # mesma limpeza que o JS faz no título da lista, para a chave bater
+    limpo = re.sub(r'\s+', ' ', re.sub(r'[=;&?|]', ' ', titulo)).strip()[:30]
+    a = ler_json(APELIDOS, {})
+    a[norm(limpo).replace(' ', '')] = num
+    gravar_json(APELIDOS, a)
+    print(f'apelido: "{limpo}" -> {num}')
 
 
 def cmd_fable() -> None:
@@ -224,6 +254,8 @@ def main() -> int:
             cmd_pagina(a[1])
         elif a[:1] == ['ignorar'] and len(a) >= 3:
             cmd_ignorar(a[1], ' '.join(a[2:]))
+        elif a[:1] == ['apelido'] and len(a) == 3:
+            cmd_apelido(a[1], a[2])
         elif a[:1] == ['fable']:
             cmd_fable()
         elif a[:1] == ['status']:
