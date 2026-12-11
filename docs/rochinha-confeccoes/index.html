@@ -786,7 +786,7 @@ section.proposta {
 <body>
 
 <div class="aviso">
-  <span>Prévia exclusiva feita por João Leite para a <b>Rochinha Confecções</b> (valores ilustrativos).</span>
+  <span>Prévia exclusiva feita por João Leite para a <b>Rochinha Confecções</b> · Coleção Micro Roma.</span>
   <a href="https://previas-sinal.joao-jleite3.workers.dev/w?s=rochinha-confeccoes&t=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20a%20pr%C3%A9via%20da%20loja%20da%20Rochinha%20Confec%C3%A7%C3%B5es%20e%20quero%20saber%20como%20colocar%20no%20ar." target="_blank" rel="noopener">Gostou? Quero esta loja no ar</a>
 </div>
 
@@ -813,7 +813,7 @@ section.proposta {
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">Confecção própria em São Paulo · +20 anos</span>
-      <h1>Alfaiataria confortável feita para vestir bem.</h1>
+      <h1>Tecido Micro Roma feito para vestir bem.</h1>
       <p class="lead">Modelagem própria feminina no atacado e no varejo, com envio para todo o Brasil. Escolha cor, tamanho e monte sua sacola para fechar direto com nossos vendedores no WhatsApp.</p>
       <div class="hero-cta">
         <a class="btn-primary" href="#catalogo">Ver peças da coleção</a>
@@ -828,8 +828,8 @@ section.proposta {
     <div class="hero-media">
       <img src="img/calca-verde-musgo.jpg" alt="Calça alfaiataria cintura alta verde musgo — Rochinha Confecções">
       <div class="hero-badge">
-        <strong>Nova Coleção · Confecção Própria</strong>
-        <span>Fotos reais enviadas pela Rochinha Confecções</span>
+        <strong>Coleção Micro Roma · Confecção Própria</strong>
+        <span>Calça, Maria João e Bermuda · Direto de fábrica</span>
       </div>
     </div>
   </div>
@@ -843,19 +843,19 @@ section.proposta {
         <h2>Peças em destaque</h2>
       </div>
       <div class="mode-box">
-        <div class="mode-switch" role="tablist" aria-label="Tabela de preços">
-          <button type="button" class="active" data-mode="varejo">Modo Varejo</button>
-          <button type="button" data-mode="atacado">Modo Atacado</button>
+        <div class="mode-switch" role="tablist" aria-label="Modalidade do pedido">
+          <button type="button" class="active" data-mode="atacado">Atacado</button>
+          <button type="button" data-mode="varejo">Varejo</button>
         </div>
-        <span class="mode-note" id="modeNote">Valores ilustrativos — na loja final você edita preços e grade no celular.</span>
+        <span class="mode-note" id="modeNote">Tecido Micro Roma · Valores reais informados (editáveis no painel pelo celular).</span>
       </div>
     </div>
 
     <div class="filters" id="catFilters">
       <button type="button" class="active" data-cat="todas">Todas as peças (3)</button>
-      <button type="button" data-cat="calca">Calças</button>
-      <button type="button" data-cat="capri">Capris</button>
-      <button type="button" data-cat="bermuda">Bermudas</button>
+      <button type="button" data-cat="calca">Calça</button>
+      <button type="button" data-cat="capri">Maria João</button>
+      <button type="button" data-cat="bermuda">Bermuda</button>
     </div>
 
     <div class="grid" id="productGrid"></div>
@@ -953,7 +953,7 @@ section.proposta {
       </div>
     </div>
     <div class="total-row">
-      <span>Estimativa (<span id="bagModeLabel">Varejo</span> · ilustrativo)</span>
+      <span>Total (<span id="bagModeLabel">Atacado</span>)</span>
       <strong id="bagTotal">R$ 0,00</strong>
     </div>
     <button type="button" class="btn-wa-send" id="sendWaBtn" disabled>Finalizar pedido no WhatsApp</button>
@@ -967,57 +967,57 @@ const PRODUCTS = [
   {
     id: 'calca-musgo',
     cat: 'calca',
-    catLabel: 'Calças · Alfaiataria',
-    badge: 'Destaque',
-    name: 'Calça Alfaiataria Friso Frontal',
-    desc: 'Cintura alta com cós anatômico estruturado, friso frontal que alonga a silhueta e caimento confortável.',
+    catLabel: 'Calça · Tecido Micro Roma',
+    badge: 'Tecido Micro Roma',
+    name: 'Calça Micro Roma',
+    desc: 'Cintura alta em tecido Micro Roma encorpado com cós anatômico estruturado, friso frontal e caimento que não marca.',
     img: 'img/calca-verde-musgo.jpg',
-    varejo: 129.90,
-    atacado: 79.90,
+    varejo: 75.00,
+    atacado: 75.00,
     colors: [
       { name: 'Verde Musgo', hex: '#23443C' },
       { name: 'Preto', hex: '#1F1F1F' },
-      { name: 'Off-White', hex: '#EFECE4' }
+      { name: 'Azul Marinho', hex: '#1E2C47' }
     ],
     sizes: ['M', 'G', 'GG', 'G1', 'G2', 'G3']
   },
   {
     id: 'capri-marinho',
     cat: 'capri',
-    catLabel: 'Capris · Alfaiataria',
-    badge: 'Mais procurada',
-    name: 'Calça Capri Botão Lateral',
-    desc: 'Modelagem capri clássica com bolsos faca funcionais, cós firme e detalhe sofisticado de botão na barra.',
+    catLabel: 'Maria João · Tecido Micro Roma',
+    badge: 'Tecido Micro Roma',
+    name: 'Maria João Micro Roma',
+    desc: 'Modelagem Maria João clássica em tecido Micro Roma com bolsos faca funcionais, cós firme e detalhe lateral com botão na barra.',
     img: 'img/capri-azul-marinho.jpg',
-    varejo: 119.90,
-    atacado: 74.90,
+    varejo: 50.00,
+    atacado: 50.00,
     colors: [
       { name: 'Azul Marinho', hex: '#1E2C47' },
       { name: 'Preto', hex: '#1F1F1F' },
-      { name: 'Caramelo', hex: '#9A6B4A' }
+      { name: 'Verde Musgo', hex: '#23443C' }
     ],
     sizes: ['M', 'G', 'GG', 'G1', 'G2', 'G3']
   },
   {
     id: 'bermuda-rose',
     cat: 'bermuda',
-    catLabel: 'Bermudas · Alfaiataria',
-    badge: 'Lançamento',
-    name: 'Bermuda Alfaiataria Fenda Lateral',
-    desc: 'Comprimento ideal com bolsos laterais, cós confortável e fenda discreta na barra para o dia a dia.',
+    catLabel: 'Bermuda · Tecido Micro Roma',
+    badge: 'Tecido Micro Roma',
+    name: 'Bermuda Micro Roma',
+    desc: 'Bermuda em tecido Micro Roma confortável com cós anatômico, bolsos laterais e fenda discreta na barra.',
     img: 'img/bermuda-rose.jpg',
-    varejo: 99.90,
-    atacado: 64.90,
+    varejo: 45.00,
+    atacado: 45.00,
     colors: [
       { name: 'Rosé', hex: '#C68282' },
-      { name: 'Bege Areia', hex: '#D4C3AE' },
-      { name: 'Preto', hex: '#1F1F1F' }
+      { name: 'Preto', hex: '#1F1F1F' },
+      { name: 'Azul Marinho', hex: '#1E2C47' }
     ],
     sizes: ['M', 'G', 'GG', 'G1', 'G2', 'G3']
   }
 ];
 
-let mode = 'varejo';
+let mode = 'atacado';
 let currentCat = 'todas';
 let vendor = { phone: '5511986877662', name: 'Atendimento Principal' };
 const state = {};
@@ -1034,7 +1034,7 @@ function renderProducts() {
   grid.innerHTML = list.map(p => {
     const st = state[p.id];
     const price = mode === 'atacado' ? p.atacado : p.varejo;
-    const tagTxt = mode === 'atacado' ? 'Atacado (ilustrativo)' : 'Varejo (ilustrativo)';
+    const tagTxt = mode === 'atacado' ? 'Atacado · Micro Roma' : 'Varejo · Micro Roma';
     return `
       <article class="card">
         <div class="card-img">
@@ -1149,8 +1149,8 @@ document.querySelectorAll('.mode-switch button').forEach(btn => {
     btn.classList.add('active');
     mode = btn.dataset.mode;
     document.getElementById('modeNote').textContent = mode === 'atacado'
-      ? 'Tabela Atacado (valores ilustrativos) — você define pedido mínimo e preços no painel.'
-      : 'Valores ilustrativos — na loja final você edita preços e grade no celular.';
+      ? 'Tecido Micro Roma · Valores informados (no painel você pode configurar tabelas diferentes p/ atacado e varejo).'
+      : 'Tecido Micro Roma · No painel você pode definir tabela separada para varejo se quiser.';
     renderProducts();
     renderBag();
   });
