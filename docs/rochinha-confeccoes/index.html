@@ -1,1204 +1,557 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Rochinha Confecções · Prévia da Loja e Catálogo Online</title>
-<meta name="description" content="Prévia do catálogo online da Rochinha Confecções — moda feminina há mais de 20 anos em São Paulo, atacado e varejo para todo o Brasil.">
+<title>Rochinha Confecções · calça, Maria João e bermuda em São Paulo</title>
+<meta name="description" content="Calça, Maria João e Bermuda em tecido Micro Roma. Monte a sacola e faça o pedido pelo WhatsApp da Rochinha Confecções, em São Paulo.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Rochinha Confecções">
+<meta property="og:title" content="Rochinha Confecções: moda feminina em Micro Roma">
+<meta property="og:description" content="Calça, Maria João e Bermuda em Micro Roma. Peça pelo WhatsApp.">
 <meta property="og:url" content="https://joao-jleite.github.io/previas/rochinha-confeccoes/">
-<meta property="og:title" content="Rochinha Confecções · Prévia do seu catálogo">
-<meta property="og:description" content="Prévia interativa com as 3 peças de vocês, modo Atacado/Varejo e sacola pronta no WhatsApp. Toque para testar no celular.">
-<meta property="og:image" content="https://joao-jleite.github.io/previas/rochinha-confeccoes/cartao.png">
+<meta property="og:image" content="https://joao-jleite.github.io/previas/rochinha-confeccoes/cartao.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rochinha Confecções: calça verde, Maria João azul-marinho e bermuda rosé em fotos de estúdio">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#304147">
+<link rel="icon" href="img/icone.png">
+<script>document.documentElement.className = 'js';</script>
 <style>
+/* Tokens: --marca vem do k-means da calça SEM tratamento (fatos.json: marca_kmeans_calca = #304147,
+   o verde-petróleo do tecido). Fundo e tinta: tabela "Moda/confecção" do padrão v2.
+   Tipografia: par F (só sistema), porque fontes/APROVADAS.txt ainda não existe (regra 4.3). */
 :root {
-  --bg: #FAF7F2;
-  --surface: #FFFFFF;
-  --ink: #1C1B19;
-  --muted: #66615B;
-  --line: #E8E1D6;
-  --brand: #1E352F;
-  --brand-soft: #EBF0EE;
-  --accent: #B87B70;
-  --gold: #C89F7B;
-  --radius: 16px;
+  --fundo: #F6F3EF;
+  --tinta: #1A1A18;
+  --tinta-2: #55524D;
+  --marca: #304147;
+  --marca-escura: #233035;
+  --suave: #E9ECE9;
+  --linha: #DCD7D0;
+  --fio: rgba(48, 65, 71, .15); /* hairline de 1 px na cor da marca */
+  --erro: #A32F2A; /* vermelho próprio (fora da escala Tailwind): 6,3:1 sobre --fundo, 7,0:1 sobre branco */
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --titulo: var(--sans); /* par F: título e texto na mesma pilha de sistema, diferença só por peso e corpo */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-img { display: block; max-width: 100%; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; cursor: pointer; border: 0; background: none; }
+body { font: 16px/1.5 var(--sans); color: var(--tinta); background: var(--fundo); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+html:not(.js) .so-js { display: none; }
+.preco { font-variant-numeric: lining-nums tabular-nums; }
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
 
-.wrap { width: min(1120px, 92%); margin: 0 auto; }
+/* Separador: hairline sólida de 1 px (rodada 2: saiu o tracejado, que lia como guia de editor) */
+.fio { border: 0; border-top: 1px solid var(--fio); }
 
-/* Faixa topo Foxer (aviso de prévia) */
-.aviso {
-  background: #141413;
-  color: #F2ECE4;
-  font-size: 13px;
-  padding: 9px 16px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 18px;
-  text-align: center;
-}
-.aviso a {
-  background: #E34F23;
-  color: #fff;
-  padding: 5px 13px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 12px;
-  white-space: nowrap;
-}
+/* ---------- Camada prévia: fita (estática, 32 px) ---------- */
+#foxer { background: #E9E6E2; color: var(--tinta-2); font-size: 12px; }
+#foxer button { display: block; width: 100%; height: 32px; padding: 0 12px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#foxer .fx-longo { display: none; }
+@media (min-width: 768px) { #foxer .fx-curto { display: none; } #foxer .fx-longo { display: inline; } #foxer { font-size: 13px; } }
 
-/* Navbar */
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: rgba(250, 247, 242, 0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
-}
-.nav-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 0;
-  gap: 12px;
-}
-.marca {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.05;
-}
-.marca strong {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--brand);
-}
-.marca span {
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.nav-links {
-  display: flex;
-  gap: 24px;
-  font-size: 14px;
-  color: var(--muted);
-}
-.nav-links a:hover { color: var(--brand); }
-.btn-bag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--brand);
-  color: #fff;
-  padding: 10px 16px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: transform 0.15s ease;
-}
-.btn-bag:active { transform: scale(0.97); }
-.bag-count {
-  background: var(--gold);
-  color: #141413;
-  font-size: 12px;
-  font-weight: 700;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
+/* ---------- Cabeçalho ---------- */
+header { border-bottom: 1px solid var(--linha); }
+.cab { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 12px; }
+.logo { text-decoration: none; text-transform: uppercase; font-family: var(--titulo); font-weight: 600; font-size: 19px; letter-spacing: .2em; color: var(--marca); line-height: 1; white-space: nowrap; }
+.logo span { display: block; font-family: var(--sans); font-weight: 400; font-size: 9px; letter-spacing: .42em; color: var(--tinta-2); margin-top: 5px; }
+/* alvo de toque do logo do cabeçalho: 33 px de texto + 2x6 de respiro = 45 px */
+a.logo { display: inline-block; padding: 6px 0; }
+nav { display: flex; gap: 4px; }
+nav a { text-decoration: none; font-size: 14px; color: var(--tinta-2); padding: 12px 8px; }
+nav a:hover { color: var(--marca); }
 
-/* Hero Editorial */
-.hero { padding: 36px 0 48px; }
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 36px;
-  align-items: center;
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--brand);
-  background: var(--brand-soft);
-  padding: 6px 12px;
-  border-radius: 999px;
-  margin-bottom: 16px;
-}
-h1 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(36px, 5vw, 54px);
-  line-height: 1.06;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 16px;
-}
-.hero p.lead {
-  font-size: 16px;
-  color: var(--muted);
-  max-width: 490px;
-  margin-bottom: 24px;
-}
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 22px;
-}
-.btn-primary {
-  background: var(--brand);
-  color: #fff;
-  padding: 13px 24px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 15px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.btn-ghost {
-  border: 1.5px solid var(--brand);
-  color: var(--brand);
-  padding: 12px 22px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 15px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.trust-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.trust-pills span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.hero-media {
-  position: relative;
-  border-radius: 22px;
-  overflow: hidden;
-  background: #EFEAE1;
-  aspect-ratio: 4 / 5;
-  max-height: 540px;
-  width: 100%;
-  box-shadow: 0 22px 50px rgba(28, 27, 25, 0.09);
-}
-.hero-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
-}
-.hero-badge {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
-  padding: 10px 14px;
-  border-radius: 12px;
-  font-size: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-}
-.hero-badge strong { display: block; color: var(--brand); font-size: 13px; }
-.hero-badge span { color: var(--muted); }
+/* ---------- Hero "sangrado" (4.4 + 4.5a): a Maria João de corpo inteiro, de ponta a ponta, texto abaixo ---------- */
+/* Celular: 4:5 em largura cheia = 487 px CSS em 390 (57,7vh), teto de 62vh. Nada por cima da foto. */
+.hero-foto { margin: 0; background: var(--suave); }
+.hero-foto img { width: 100%; aspect-ratio: 4 / 5; max-height: 62vh; object-fit: cover; object-position: 50% 20%; }
+.hero-txt { padding: 16px 16px 8px; }
+.sobre { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: 8px; }
+h1 { font-family: var(--titulo); font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
+/* Assinatura: o nome do tecido em itálico grande; a hierarquia vem só do peso e do itálico */
+h1 em { display: block; white-space: nowrap; font-style: italic; font-weight: 300; font-size: 40px; line-height: 1.05; color: var(--marca); margin-top: 2px; }
+.lead { margin-top: 12px; color: var(--tinta-2); max-width: 46ch; }
+.lead .preco { color: var(--tinta); font-weight: 600; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: var(--marca); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; }
+.btn:hover { background: var(--marca-escura); }
+.hero-txt .btn-primario { margin-top: 16px; }
 
-/* Catálogo */
-section.cat { padding: 40px 0 64px; }
-.sec-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 24px;
-}
-.sec-head small {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 6px;
-}
-.sec-head h2 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(30px, 4vw, 42px);
-  line-height: 1.1;
-  font-weight: 600;
-}
-.mode-box {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-}
-.mode-switch {
-  display: inline-flex;
-  background: #ECE5DA;
-  padding: 4px;
-  border-radius: 999px;
-  gap: 4px;
-}
-.mode-switch button {
-  padding: 8px 18px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-  transition: all 0.2s ease;
-}
-.mode-switch button.active {
-  background: var(--brand);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(30, 53, 47, 0.22);
-}
-.mode-note {
-  font-size: 12px;
-  color: var(--muted);
-}
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-.filters button {
-  padding: 7px 16px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--muted);
-}
-.filters button.active {
-  border-color: var(--brand);
-  background: var(--brand);
-  color: #fff;
+/* ---------- Catálogo ---------- */
+.secao { padding: 56px 0 64px; }
+#pecas { padding-top: 32px; }
+.secao-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+h2 { font-family: var(--titulo); font-weight: 300; font-size: 28px; line-height: 1.15; letter-spacing: -.01em; }
+.secao-cab p { font-size: 14px; color: var(--tinta-2); white-space: nowrap; }
+@media (max-width: 399px) { .secao-cab { flex-direction: column; align-items: flex-start; gap: 4px; } }
+/* Celular: vitrine deslizante (scroll-snap), 78vw por peça, a próxima aparece cortada como pista.
+   78vw em 390 px = 304 px CSS = 608 px a dpr 2, abaixo dos 720 px naturais da calça (sem ampliar). */
+.grade { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding: 0 16px 8px; scroll-padding-inline: 16px; scrollbar-width: thin; }
+.grade .card { flex: 0 0 min(78vw, 340px); scroll-snap-align: start; }
+.card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; background: var(--suave); }
+.card-info { padding-top: 12px; }
+.card-tit { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.card h3 { font-family: var(--titulo); font-weight: 400; font-size: 19px; line-height: 1.25; }
+.card .preco { font-size: 18px; font-weight: 600; white-space: nowrap; }
+.card .unid { font-size: 13px; color: var(--tinta-2); margin-top: 2px; }
+.card .fio { margin: 12px 0; }
+.card-acoes { display: flex; gap: 10px; align-items: center; }
+.qtd { display: inline-flex; align-items: center; border: 1px solid var(--linha); border-radius: 8px; }
+.qtd button { width: 44px; height: 44px; font-size: 20px; color: var(--marca); }
+.qtd output { min-width: 24px; text-align: center; font-weight: 600; }
+.card .btn-add { flex: 1; }
+.hero-txt p, .secao p, footer p { max-width: 60ch; }
+.como { margin-top: 36px; font-size: 15px; color: var(--tinta-2); max-width: 60ch; }
+
+/* ---------- Contato ---------- */
+.contato { background: var(--suave); }
+.contatos { display: grid; gap: 12px; margin-top: 20px; }
+.contato-item { background: var(--fundo); border-radius: 8px; padding: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.contato-item b { display: block; font-weight: 600; }
+.contato-item span { color: var(--tinta-2); font-size: 15px; }
+.contato-item .btn { font-size: 14px; }
+.ig { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; margin-top: 16px; font-weight: 600; text-decoration: none; color: var(--marca); }
+
+/* ---------- Rodapé ---------- */
+footer { padding: 28px 0 36px; font-size: 14px; color: var(--tinta-2); }
+footer .logo { font-size: 17px; }
+.rod { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; }
+.fx-rodape { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-size: 12px; color: var(--tinta-2); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Sacola ---------- */
+.sacola { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: none; align-items: center; gap: 10px; min-height: 52px; padding: 0 20px; border-radius: 26px; background: var(--marca); color: #fff; font-weight: 600; box-shadow: 0 8px 24px rgba(26, 26, 24, .25); }
+.sacola.tem { display: inline-flex; }
+.sacola .preco { background: #fff; color: var(--marca); border-radius: 12px; padding: 1px 8px; font-size: 13px; }
+dialog { border: 0; color: var(--tinta); background: var(--fundo); padding: 0; }
+dialog::backdrop { background: rgba(26, 26, 24, .45); }
+.folha { position: fixed; inset: auto 0 0 0; width: 100%; max-width: 100%; max-height: 88vh; margin: 0; border-radius: 16px 16px 0 0; overflow: auto; }
+@media (min-width: 768px) { .folha { inset: 0 0 0 auto; width: 420px; height: 100%; max-height: 100%; border-radius: 0; } }
+.folha-cab { position: sticky; top: 0; z-index: 2; background: var(--fundo); display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 20px; border-bottom: 1px solid var(--linha); }
+.folha-cab h2 { font-size: 22px; }
+.fechar { width: 44px; height: 44px; font-size: 26px; line-height: 1; }
+.folha-corpo { padding: 16px 20px 24px; }
+.item { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+.item img { width: 56px; height: 70px; object-fit: cover; border-radius: 2px; }
+.item b { display: block; font-weight: 600; font-size: 15px; }
+.item small { color: var(--tinta-2); font-size: 13px; }
+.item { grid-template-columns: 48px 1fr auto; gap: 10px; }
+.item img { width: 48px; height: 60px; }
+.item .qtd button { width: 44px; height: 44px; font-size: 18px; }
+.vazia { padding: 24px 0; color: var(--tinta-2); }
+.campo { margin-top: 16px; }
+.campo label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.campo input, .campo textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px; border: 1px solid var(--linha); border-radius: 8px; background: #fff; color: var(--tinta); }
+.campo textarea { min-height: 76px; resize: vertical; }
+.campo small { display: block; font-size: 13px; color: var(--tinta-2); margin-top: 4px; }
+.campo .erro { color: var(--erro); font-weight: 600; }
+.campo input[aria-invalid="true"], .campo textarea[aria-invalid="true"] { border-color: var(--erro); }
+.totais { margin-top: 18px; display: grid; gap: 4px; }
+.totais div { display: flex; justify-content: space-between; }
+.totais .total { font-size: 18px; font-weight: 700; }
+.btn-enviar { width: 100%; margin-top: 16px; min-height: 52px; border-radius: 8px; background: #25D366; color: #0B2E1A; font-weight: 700; font-size: 16px; }
+.btn-enviar:disabled { opacity: .45; cursor: not-allowed; }
+
+html.js .toast { position: fixed; left: 50%; bottom: 84px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 40; background: var(--tinta); color: #fff; border-radius: 22px; padding: 0 18px; min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; transition: opacity .2s, transform .2s, visibility .2s; white-space: nowrap; visibility: hidden; }
+html.js .toast.ver { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; visibility: visible; }
+.toast { display: none; }
+/* alvo de toque: o botão ocupa a caixa preta inteira (44 px), não só o texto */
+html.js .toast { padding: 0; }
+html.js .toast button { min-height: 44px; padding: 0 18px; color: inherit; }
+
+/* ---------- Camada prévia: painel ---------- */
+.fx-bloco { scroll-margin-top: 72px; padding: 18px 0; border-bottom: 1px solid var(--linha); }
+.fx-bloco:last-child { border-bottom: 0; }
+.fx-bloco h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.fx-bloco p, .fx-bloco li { font-size: 15px; }
+.fx-bloco ul { padding-left: 18px; display: grid; gap: 4px; }
+.fx-nota { font-size: 13px; color: var(--tinta-2); }
+.fx-btn-sec { min-height: 44px; padding: 0 16px; border: 1px solid var(--marca); border-radius: 8px; color: var(--marca); font-weight: 600; background: transparent; }
+#fx-joao { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 8px; background: #25D366; color: #0B2E1A; font-weight: 700; text-decoration: none; }
+#fxChat { scroll-margin-top: 64px; }
+.fx-chat { margin-top: 12px; border-radius: 10px; background: #E5DDD5; padding: 0 0 14px; overflow: hidden; }
+.fx-chat-cab { background: #1F4F46; color: #fff; padding: 10px 14px; font-size: 14px; font-weight: 600; }
+.fx-chat-cab small { display: block; font-weight: 400; opacity: .85; font-size: 12px; }
+.fx-digitando { margin: 14px 14px 0; display: inline-block; background: #fff; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #5F6B67; }
+.fx-bolha { margin: 14px 14px 0 auto; max-width: 92%; width: fit-content; background: #fff; border-radius: 8px 0 8px 8px; padding: 8px 10px 6px; font-size: 14px; white-space: pre-wrap; box-shadow: 0 1px 1px rgba(0, 0, 0, .12); }
+.fx-rotulo { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8A5A2B; font-weight: 700; margin-bottom: 4px; }
+.fx-hora { display: block; text-align: right; font-size: 11px; color: #667; margin-top: 2px; }
+.fx-saidas { margin-top: 12px; display: grid; gap: 8px; }
+.fx-saidas a { font-size: 14px; color: var(--marca); font-weight: 600; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .fx-digitando span { animation: fxpisca 1s infinite; }
+  @keyframes fxpisca { 50% { opacity: .25; } }
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(28, 27, 25, 0.07);
-}
-.card-img {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  background: #F2EEE8;
-  overflow: hidden;
-}
-.card-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
-}
-.card-tag {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--brand);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-.card-body {
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  flex: 1;
-}
-.card-cat {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-}
-.card-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 24px;
-  line-height: 1.15;
-  font-weight: 600;
-}
-.card-desc {
-  font-size: 13px;
-  color: var(--muted);
-}
-.price-row {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 8px 0 4px;
-  border-top: 1px solid #F1EBE2;
-}
-.price-val {
-  font-size: 21px;
-  font-weight: 700;
-  color: var(--brand);
-}
-.price-tag {
-  font-size: 11px;
-  color: var(--muted);
-  background: #F4EFE8;
-  padding: 2px 8px;
-  border-radius: 999px;
-}
-.opt-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  margin-bottom: 6px;
-  display: block;
-}
-.swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.swatch {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  font-size: 12px;
-  color: var(--ink);
-  background: #fff;
-}
-.swatch i {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  display: inline-block;
-}
-.swatch.active {
-  border-color: var(--brand);
-  background: var(--brand-soft);
-  font-weight: 600;
-}
-.sizes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.size-btn {
-  min-width: 38px;
-  height: 34px;
-  padding: 0 9px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink);
-  background: #fff;
-}
-.size-btn.active {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #fff;
-}
-.add-row {
-  margin-top: auto;
-  padding-top: 6px;
-  display: flex;
-  gap: 8px;
-}
-.qty-box {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #FAF7F2;
-}
-.qty-box button {
-  width: 32px;
-  height: 40px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--brand);
-}
-.qty-box span {
-  min-width: 24px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 600;
-}
-.btn-add {
-  flex: 1;
-  background: var(--brand);
-  color: #fff;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  padding: 0 14px;
-  height: 42px;
-  transition: background 0.15s ease;
-}
-.btn-add:hover { background: #162823; }
-
-/* Diferenciais + Sobre */
-section.info {
-  background: var(--surface);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 56px 0;
-}
-.pillars {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 24px;
-}
-.pillar {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 22px;
-}
-.pillar b {
-  display: block;
-  font-size: 15px;
-  color: var(--brand);
-  margin-bottom: 6px;
-}
-.pillar p { font-size: 14px; color: var(--muted); }
-
-section.sobre { padding: 56px 0; }
-.sobre-box {
-  background: var(--brand);
-  color: #F4EFE8;
-  border-radius: 22px;
-  padding: 36px;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 28px;
-  align-items: center;
-}
-.sobre-box h2 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(28px, 4vw, 40px);
-  line-height: 1.1;
-  margin-bottom: 12px;
-}
-.sobre-box p { color: #D7E0DC; font-size: 15px; margin-bottom: 14px; }
-.sobre-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.stat {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 14px;
-  padding: 16px;
-}
-.stat strong {
-  display: block;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 28px;
-  color: var(--gold);
-  line-height: 1.1;
-}
-.stat span { font-size: 12px; color: #D7E0DC; }
-
-/* Recado Foxer para a dona */
-section.proposta {
-  background: #141413;
-  color: #F4EFE8;
-  padding: 56px 0;
-}
-.prop-in { max-width: 760px; }
-.prop-in small {
-  color: #E34F23;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.prop-in h2 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(28px, 4vw, 40px);
-  margin: 8px 0 12px;
-  line-height: 1.1;
-}
-.prop-in p { color: #CBC4BA; font-size: 15px; margin-bottom: 18px; }
-.prop-list {
-  list-style: none;
-  display: grid;
-  gap: 8px;
-  margin-bottom: 24px;
-  font-size: 14px;
-  color: #EAE4DC;
-}
-.prop-list li::before {
-  content: "✓ ";
-  color: #E34F23;
-  font-weight: 700;
-}
-.prop-acoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 22px;
-}
-.btn-fox {
-  background: #E34F23;
-  color: #fff;
-  padding: 13px 24px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 15px;
-}
-.btn-fox-out {
-  border: 1px solid #595550;
-  color: #F4EFE8;
-  padding: 12px 22px;
-  border-radius: 999px;
-  font-weight: 500;
-  font-size: 14px;
-}
-.prop-foot {
-  font-size: 13px;
-  color: #9A948C;
-}
-.prop-foot a { color: #F4EFE8; text-decoration: underline; }
-
-/* Drawer Sacola */
-.backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(20, 20, 19, 0.48);
-  z-index: 80;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-.backdrop.open { opacity: 1; pointer-events: auto; }
-.drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  height: 100%;
-  width: min(420px, 100%);
-  background: var(--surface);
-  z-index: 90;
-  transform: translateX(100%);
-  transition: transform 0.25s ease;
-  display: flex;
-  flex-direction: column;
-  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.16);
-}
-.drawer.open { transform: translateX(0); }
-.drawer-head {
-  padding: 18px 20px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.drawer-head h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 26px;
-  color: var(--brand);
-}
-.drawer-close {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #F4EFE8;
-  font-size: 20px;
-  color: var(--ink);
-}
-.drawer-items {
-  flex: 1;
-  overflow-y: auto;
-  padding: 16px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.bag-empty {
-  text-align: center;
-  padding: 40px 16px;
-  color: var(--muted);
-  font-size: 14px;
-}
-.bag-item {
-  display: grid;
-  grid-template-columns: 64px 1fr auto;
-  gap: 12px;
-  align-items: center;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #F1EBE2;
-}
-.bag-item img {
-  width: 64px;
-  height: 84px;
-  object-fit: cover;
-  object-position: center 15%;
-  border-radius: 8px;
-}
-.bag-item strong { display: block; font-size: 14px; }
-.bag-item small { display: block; font-size: 12px; color: var(--muted); }
-.bag-item .rm {
-  font-size: 12px;
-  color: #A43E2E;
-  text-decoration: underline;
-  margin-top: 4px;
-}
-.drawer-foot {
-  padding: 16px 20px 22px;
-  border-top: 1px solid var(--line);
-  background: #FAF7F2;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.vendor-pick {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.vendor-btn {
-  padding: 9px 10px;
-  border-radius: 10px;
-  border: 1.5px solid var(--line);
-  background: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  text-align: center;
-}
-.vendor-btn.active {
-  border-color: var(--brand);
-  background: var(--brand-soft);
-  color: var(--brand);
-}
-.total-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 15px;
-}
-.total-row strong { font-size: 20px; color: var(--brand); }
-.btn-wa-send {
-  background: #1E7E45;
-  color: #fff;
-  padding: 14px 18px;
-  border-radius: 12px;
-  font-weight: 600;
-  font-size: 15px;
-  text-align: center;
-  width: 100%;
-}
-.btn-wa-send:disabled { opacity: 0.45; cursor: not-allowed; }
-
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%) translateY(90px);
-  opacity: 0;
-  pointer-events: none;
-  background: var(--brand);
-  color: #fff;
-  padding: 11px 18px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  z-index: 100;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
-  transition: transform 0.25s ease, opacity 0.25s ease;
-  white-space: nowrap;
-}
-.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
-@media (max-width: 880px) {
-  .nav-links { display: none; }
-  .hero-grid, .grid, .pillars, .sobre-box { grid-template-columns: 1fr; }
-  .hero { padding: 22px 0 36px; }
-  .hero-media { max-height: 460px; }
-  .mode-box { align-items: flex-start; }
-  .sobre-box { padding: 26px; }
+/* ---------- Desktop ---------- */
+@media (min-width: 900px) {
+  .cab { height: 64px; }
+  .logo { font-size: 24px; }
+  /* Sangrado no desktop: a foto encosta na borda direita e no cabeçalho e ocupa a dobra inteira
+     (altura = tela - fita - cabeçalho, até 860 px); o texto fica ao lado, alinhado com o logo.
+     Largura da foto = altura × 0,8 = 643 px em 1440×900, abaixo dos 928 px naturais (sem ampliar).
+     Uma coluna só exigiria 1440 px de largura de foto: a origem tem 1008, ampliaria (item 30). */
+  .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: min(calc(100vh - 96px), 860px); }
+  .hero-foto { order: 2; height: min(calc(100vh - 96px), 860px); aspect-ratio: 4 / 5; }
+  .hero-foto img { height: 100%; max-height: none; aspect-ratio: auto; }
+  .hero-txt { padding: 0 56px 24px max(32px, calc((100vw - 1120px) / 2)); }
+  h1 { font-size: 32px; }
+  h1 em { font-size: 84px; margin-top: 6px; }
+  .sobre { font-size: 13px; margin-bottom: 12px; }
+  .hero-txt .btn-primario { margin-top: 24px; min-height: 52px; padding: 0 28px; font-size: 16px; }
+  .logo span { display: inline; margin: 0 0 0 10px; font-size: 10px; letter-spacing: .3em; vertical-align: 3px; }
+  a.logo { padding: 10px 0; } /* 24 + 20 = 44 px no desktop */
+  .lead { font-size: 19px; margin-top: 16px; }
+  .secao, #pecas { padding: 96px 0; }
+  h2 { font-size: 36px; }
+  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; overflow: visible; margin: 0; padding: 0; }
+  .card h3 { font-size: 22px; }
+  .contatos { grid-template-columns: 1fr 1fr; }
 }
 </style>
 </head>
 <body>
 
-<div class="aviso">
-  <span>Prévia exclusiva feita por João Leite para a <b>Rochinha Confecções</b> · Coleção Micro Roma.</span>
-  <a href="https://previas-sinal.joao-jleite3.workers.dev/w?s=rochinha-confeccoes&t=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20a%20pr%C3%A9via%20da%20loja%20da%20Rochinha%20Confec%C3%A7%C3%B5es%20e%20quero%20saber%20como%20colocar%20no%20ar." target="_blank" rel="noopener">Gostou? Quero esta loja no ar</a>
-</div>
+<aside id="foxer" aria-label="Sobre esta prévia">
+  <button type="button" data-fx-abrir-fita><span class="fx-curto">Prévia gratuita da Foxer · não é o site oficial ›</span><span class="fx-longo">Prévia gratuita feita pela Foxer · não é o site oficial da Rochinha Confecções · ver detalhes ›</span></button>
+</aside>
 
-<nav>
-  <div class="wrap nav-in">
-    <a class="marca" href="#inicio">
-      <strong>ROCHINHA</strong>
-      <span>Confecções · +20 anos</span>
-    </a>
-    <div class="nav-links">
-      <a href="#catalogo">Catálogo</a>
-      <a href="#como-funciona">Atacado &amp; Varejo</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#proposta">Sobre esta prévia</a>
-    </div>
-    <button class="btn-bag" id="openBagBtn" type="button">
-      <span>Sacola</span>
-      <span class="bag-count" id="bagCount">0</span>
-    </button>
-  </div>
-</nav>
-
-<header class="hero" id="inicio">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">Confecção própria em São Paulo · +20 anos</span>
-      <h1>Tecido Micro Roma feito para vestir bem.</h1>
-      <p class="lead">Modelagem própria feminina no atacado e no varejo, com envio para todo o Brasil. Escolha cor, tamanho e monte sua sacola para fechar direto com nossos vendedores no WhatsApp.</p>
-      <div class="hero-cta">
-        <a class="btn-primary" href="#catalogo">Ver peças da coleção</a>
-        <a class="btn-ghost" href="https://wa.me/5511986877662?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20da%20Rochinha%20Confec%C3%A7%C3%B5es." target="_blank" rel="noopener">Falar no WhatsApp</a>
-      </div>
-      <div class="trust-pills">
-        <span>✓ Atacado e varejo</span>
-        <span>✓ Envio para todo o Brasil</span>
-        <span>✓ Modelagem própria SP</span>
-      </div>
-    </div>
-    <div class="hero-media">
-      <img src="img/calca-verde-musgo.jpg" alt="Calça alfaiataria cintura alta verde musgo — Rochinha Confecções">
-      <div class="hero-badge">
-        <strong>Coleção Micro Roma · Confecção Própria</strong>
-        <span>Calça, Maria João e Bermuda · Direto de fábrica</span>
-      </div>
-    </div>
+<header>
+  <div class="wrap cab">
+    <a class="logo" href="#inicio" aria-label="Rochinha Confecções, início">Rochinha <span>Confecções</span></a>
+    <nav aria-label="Menu da loja">
+      <a href="#pecas">Peças</a>
+      <a href="#contato">Contato</a>
+    </nav>
   </div>
 </header>
 
-<section class="cat" id="catalogo">
+<main id="inicio">
+  <section class="hero">
+    <figure class="hero-foto">
+      <img src="img/hero.jpg" srcset="img/hero-640.jpg 640w, img/hero.jpg 928w" sizes="(min-width: 900px) 690px, 100vw" width="928" height="1160" fetchpriority="high" alt="Modelo de corpo inteiro com a Maria João Micro Roma azul-marinho, abaixo do joelho, e regata branca">
+    </figure>
+    <div class="hero-txt">
+      <p class="sobre">Moda feminina · São Paulo</p>
+      <h1>Calça, Maria João e Bermuda <em>em Micro Roma</em></h1>
+      <p class="lead">A partir de <span class="preco">R$ 45,00</span> a peça. Monte a sacola e faça o pedido pelo WhatsApp.</p>
+      <a class="btn btn-primario" href="#pecas">Ver as peças</a>
+    </div>
+  </section>
+
+  <section class="secao" id="pecas">
+    <div class="wrap">
+      <div class="secao-cab">
+        <h2>As peças</h2>
+        <p>3 modelos · Micro Roma</p>
+      </div>
+      <div class="grade">
+        <article class="card" data-id="calca">
+          <img src="img/calca.jpg" srcset="img/calca-480.jpg 480w, img/calca.jpg 720w" sizes="(min-width: 900px) 360px, min(78vw, 340px)" width="720" height="900" loading="lazy" decoding="async" alt="Calça Micro Roma verde, de cintura alta, vestida com blusa branca">
+          <div class="card-info">
+            <div class="card-tit"><h3>Calça Micro Roma</h3><span class="preco">R$ 75,00</span></div>
+            <p class="unid">preço por peça</p>
+            <hr class="fio so-js">
+            <div class="card-acoes so-js">
+              <div class="qtd" role="group" aria-label="Quantidade de Calça Micro Roma"><button type="button" data-menos aria-label="Diminuir">−</button><output>1</output><button type="button" data-mais aria-label="Aumentar">+</button></div>
+              <button type="button" class="btn btn-add">Adicionar</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="maria-joao">
+          <img src="img/maria-joao.jpg" srcset="img/maria-joao-480.jpg 480w, img/maria-joao.jpg 640w" sizes="(min-width: 900px) 360px, min(78vw, 340px)" width="640" height="800" loading="lazy" decoding="async" alt="Maria João Micro Roma azul-marinho, da cintura à barra abaixo do joelho, com bolsos laterais e botões na barra">
+          <div class="card-info">
+            <div class="card-tit"><h3>Maria João Micro Roma</h3><span class="preco">R$ 50,00</span></div>
+            <p class="unid">preço por peça</p>
+            <hr class="fio so-js">
+            <div class="card-acoes so-js">
+              <div class="qtd" role="group" aria-label="Quantidade de Maria João Micro Roma"><button type="button" data-menos aria-label="Diminuir">−</button><output>1</output><button type="button" data-mais aria-label="Aumentar">+</button></div>
+              <button type="button" class="btn btn-add">Adicionar</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="bermuda">
+          <img src="img/bermuda.jpg" srcset="img/bermuda-480.jpg 480w, img/bermuda.jpg 754w" sizes="(min-width: 900px) 360px, min(78vw, 340px)" width="754" height="943" loading="lazy" decoding="async" alt="Bermuda Micro Roma rosé, vista de lado, com fenda na barra">
+          <div class="card-info">
+            <div class="card-tit"><h3>Bermuda Micro Roma</h3><span class="preco">R$ 45,00</span></div>
+            <p class="unid">preço por peça</p>
+            <hr class="fio so-js">
+            <div class="card-acoes so-js">
+              <div class="qtd" role="group" aria-label="Quantidade de Bermuda Micro Roma"><button type="button" data-menos aria-label="Diminuir">−</button><output>1</output><button type="button" data-mais aria-label="Aumentar">+</button></div>
+              <button type="button" class="btn btn-add">Adicionar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="como">Adicione as peças à sacola, escreva as cores e os tamanhos que você quer e envie o pedido pelo WhatsApp. A loja responde por lá.</p>
+    </div>
+  </section>
+
+  <section class="secao contato" id="contato">
+    <div class="wrap">
+      <h2>Fale com a loja</h2>
+      <div class="contatos">
+        <div class="contato-item">
+          <div><b>Atendimento</b><span>WhatsApp (11) 98687-7662</span></div>
+          <a class="btn" href="https://wa.me/5511986877662?text=Ol%C3%A1%2C%20Rochinha%20Confec%C3%A7%C3%B5es!%20Vim%20pelo%20site." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+        <div class="contato-item">
+          <div><b>Vendedor Beto</b><span>WhatsApp (11) 99895-0745</span></div>
+          <a class="btn" href="https://wa.me/5511998950745?text=Ol%C3%A1%2C%20Beto!%20Vim%20pelo%20site%20da%20Rochinha%20Confec%C3%A7%C3%B5es." target="_blank" rel="noopener">Chamar o Beto</a>
+        </div>
+      </div>
+      <a class="ig" href="https://www.instagram.com/rochinhaconfeccoes" target="_blank" rel="noopener">Instagram @rochinhaconfeccoes ›</a>
+    </div>
+  </section>
+</main>
+
+<footer>
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <small>Catálogo interativo · teste no celular</small>
-        <h2>Peças em destaque</h2>
-      </div>
-      <div class="mode-box">
-        <div class="mode-switch" role="tablist" aria-label="Modalidade do pedido">
-          <button type="button" class="active" data-mode="atacado">Atacado</button>
-          <button type="button" data-mode="varejo">Varejo</button>
-        </div>
-        <span class="mode-note" id="modeNote">Tecido Micro Roma · Valores reais informados (editáveis no painel pelo celular).</span>
-      </div>
+    <div class="rod">
+      <span class="logo">Rochinha <span>Confecções</span></span>
+      <span>São Paulo, SP · @rochinhaconfeccoes</span>
     </div>
-
-    <div class="filters" id="catFilters">
-      <button type="button" class="active" data-cat="todas">Todas as peças (3)</button>
-      <button type="button" data-cat="calca">Calça</button>
-      <button type="button" data-cat="capri">Maria João</button>
-      <button type="button" data-cat="bermuda">Bermuda</button>
-    </div>
-
-    <div class="grid" id="productGrid"></div>
+    <button type="button" class="fx-rodape" data-fx-abrir>Prévia feita pela Foxer · o que está incluso</button>
   </div>
-</section>
+</footer>
 
-<section class="info" id="como-funciona">
-  <div class="wrap">
-    <div class="sec-head" style="margin-bottom:0">
-      <div>
-        <small>Pensado para o dia a dia da confecção</small>
-        <h2>Menos "tem no meu tamanho?", mais pedido pronto</h2>
-      </div>
-    </div>
-    <div class="pillars">
-      <div class="pillar">
-        <b>1. Painel simples no celular</b>
-        <p>Quando chegar lançamento ou acabar um tamanho, você atualiza foto, preço (atacado/varejo) e estoque em segundos — sem depender de programador.</p>
-      </div>
-      <div class="pillar">
-        <b>2. Um link só no Instagram e grupos</b>
-        <p>Quem compra de fora de SP abre direto no link da bio, filtra a categoria, escolhe cor e grade sem precisar esperar dezenas de fotos no chat.</p>
-      </div>
-      <div class="pillar">
-        <b>3. Pedido organizado pro vendedor certo</b>
-        <p>A sacola já chega montada no WhatsApp com modelo, cor, tamanho e quantidade — separando Atendimento Principal ou Vendedor Beto.</p>
-      </div>
-    </div>
+<button type="button" class="sacola" id="openBagBtn" aria-label="Abrir a sacola, 0 peças">Sacola <span class="preco" id="sacolaQtd">0</span></button>
+<div class="toast" id="toast" role="status"><button type="button" id="toastBtn">Adicionado · ver sacola</button></div>
+
+<dialog id="sacolaDlg" class="folha" aria-labelledby="sacolaTit">
+  <div class="folha-cab"><h2 id="sacolaTit">Sua sacola</h2><button type="button" class="fechar" data-fechar aria-label="Fechar a sacola">×</button></div>
+  <div class="folha-corpo">
+    <div id="itens"></div>
+    <div class="campo"><label for="obs">Cores e tamanhos de cada peça</label><textarea id="obs" autocomplete="off" required aria-describedby="obsErro" placeholder="Escreva aqui a cor e o tamanho de cada peça"></textarea><small class="erro" id="obsErro" hidden>Escreva a cor e o tamanho de cada peça para a loja separar o pedido.</small></div>
+    <div class="campo"><label for="nome">Seu nome</label><input id="nome" type="text" autocomplete="name" required aria-describedby="nomeErro"><small class="erro" id="nomeErro" hidden>Informe seu nome para a loja te responder.</small></div>
+    <div class="campo"><label for="cidade">Sua cidade</label><input id="cidade" type="text" autocomplete="address-level2"></div>
+    <div class="totais"><div><span>Subtotal</span><span class="preco" id="subtotal">R$ 0,00</span></div><div class="total"><span>Total</span><span class="preco" id="total">R$ 0,00</span></div></div>
+    <button type="button" class="btn-enviar" id="enviarBtn" disabled>Enviar pedido pelo WhatsApp</button>
   </div>
-</section>
+</dialog>
 
-<section class="sobre" id="sobre">
-  <div class="wrap">
-    <div class="sobre-box">
-      <div>
-        <h2>Mais de 20 anos confeccionando moda feminina em São Paulo</h2>
-        <p>A Rochinha Confecções une modelagem confortável, acabamento de alfaiataria e atendimento direto de fábrica para clientes de varejo e revendedoras em todo o Brasil.</p>
-        <p>Acompanhe os lançamentos no Instagram <a href="https://www.instagram.com/rochinhaconfeccoes" target="_blank" rel="noopener" style="text-decoration:underline;color:#D9B99B">@rochinhaconfeccoes</a>.</p>
-      </div>
-      <div class="sobre-stats">
-        <div class="stat">
-          <strong>+20 anos</strong>
-          <span>de confecção própria em SP</span>
+<dialog id="foxer-painel" class="folha" aria-labelledby="fxTit">
+  <div class="folha-cab"><h2 id="fxTit">Sobre esta prévia</h2><button type="button" class="fechar" data-fechar aria-label="Fechar">×</button></div>
+  <div class="folha-corpo">
+    <div class="fx-bloco" id="fx-topo">
+      <p>Esta é a loja da Rochinha Confecções pronta para o ar. A prévia é gratuita e sem compromisso; o valor para publicar, o João passa na conversa.</p>
+    </div>
+    <div class="fx-bloco" id="fx-demo">
+      <h3>Veja o pedido chegando</h3>
+      <p class="fx-nota">Quando a cliente envia a sacola, a mensagem chega assim no WhatsApp da loja.</p>
+      <button type="button" class="fx-btn-sec" id="fxDemoBtn" style="margin-top:10px">Ver o pedido chegando</button>
+      <div id="fxChat" hidden>
+        <div class="fx-chat">
+          <div class="fx-chat-cab">Assim o pedido chega no WhatsApp da loja<small>Rochinha Confecções · (11) 98687-7662</small></div>
+          <div class="fx-digitando" id="fxDigitando">cliente digitando<span>…</span></div>
+          <div class="fx-bolha" id="fxBolha" hidden><span class="fx-rotulo">pedido de exemplo</span><span id="fxTexto"></span><span class="fx-hora" id="fxHora"></span></div>
         </div>
-        <div class="stat">
-          <strong>Brasil</strong>
-          <span>envio para todo o país</span>
-        </div>
-        <div class="stat">
-          <strong>Atacado</strong>
-          <span>condições para revendedoras</span>
-        </div>
-        <div class="stat">
-          <strong>Varejo</strong>
-          <span>pedido direto no WhatsApp</span>
+        <div class="fx-saidas">
+          <p class="fx-nota">Na versão publicada, o botão da sacola abre o WhatsApp da loja com esta mensagem. A prévia é gratuita e sem compromisso.</p>
+          <a id="fx-pedido-real" href="https://wa.me/5511986877662?text=Ol%C3%A1%2C%20Rochinha%20Confec%C3%A7%C3%B5es!" target="_blank" rel="noopener">É cliente e quer encomendar de verdade? Enviar este pedido à Rochinha Confecções ›</a>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="proposta" id="proposta">
-  <div class="wrap prop-in">
-    <small>Recado para a equipe da Rochinha Confecções</small>
-    <h2>Gostaram da prévia? Eu coloco esta loja no ar no domínio de vocês.</h2>
-    <p>Montei esta demonstração com as 3 fotos que vocês enviaram para mostrar na prática como a cliente navega pelo celular e manda a sacola fechada para o WhatsApp da confecção.</p>
-    <ul class="prop-list">
-      <li>Domínio próprio no nome da Rochinha (ex.: rochinhaconfeccoes.com.br)</li>
-      <li>Painel próprio no celular para cadastrar peças, cores, grade e estoque</li>
-      <li>Sem mensalidade de plataforma e sem comissão sobre as vendas</li>
-      <li>Opção de fechar pelo WhatsApp ou adicionar Pix e cartão direto no site</li>
-    </ul>
-    <div class="prop-acoes">
-      <a class="btn-fox" href="https://previas-sinal.joao-jleite3.workers.dev/w?s=rochinha-confeccoes&t=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20a%20pr%C3%A9via%20da%20loja%20da%20Rochinha%20Confec%C3%A7%C3%B5es%20e%20quero%20saber%20como%20colocar%20no%20ar." target="_blank" rel="noopener">Quero esta loja no ar</a>
-      <a class="btn-fox-out" href="https://previas-sinal.joao-jleite3.workers.dev/w?s=rochinha-confeccoes&t=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20a%20pr%C3%A9via%20da%20Rochinha%20Confec%C3%A7%C3%B5es%20e%20quero%20ajustar%20uns%20detalhes%20%28pre%C3%A7os%2Fpe%C3%A7as%29." target="_blank" rel="noopener">Quero ajustar alguma coisa</a>
+    <div class="fx-bloco" id="fx-incluso">
+      <h3>O que está incluso</h3>
+      <ul>
+        <li>Catálogo com os seus produtos</li>
+        <li>Carrinho com total</li>
+        <li>Pedido chegando no seu WhatsApp</li>
+        <li>Endereço próprio na internet</li>
+      </ul>
     </div>
-    <p class="prop-foot">Desenvolvido por João Leite · <a href="https://foxer.dev.br" target="_blank" rel="noopener">foxer.dev.br</a> · WhatsApp (11) 99227-9903</p>
-  </div>
-</section>
-
-<!-- Sacola -->
-<div class="backdrop" id="backdrop"></div>
-<aside class="drawer" id="bagDrawer" aria-label="Sacola de pedidos">
-  <div class="drawer-head">
-    <h3>Sua sacola</h3>
-    <button class="drawer-close" id="closeBagBtn" type="button" aria-label="Fechar">×</button>
-  </div>
-  <div class="drawer-items" id="bagItems"></div>
-  <div class="drawer-foot">
-    <div>
-      <span class="opt-label" style="margin-bottom:6px">Enviar pedido para qual WhatsApp?</span>
-      <div class="vendor-pick">
-        <button type="button" class="vendor-btn active" data-phone="5511986877662" data-vname="Atendimento Principal">Atendimento Principal</button>
-        <button type="button" class="vendor-btn" data-phone="5511998950745" data-vname="Vendedor Beto">Vendedor Beto</button>
-      </div>
+    <div class="fx-bloco" id="fx-falta">
+      <h3>O que falta para publicar</h3>
+      <ul>
+        <li>Os valores que vocês passaram (Calça, Maria João e Bermuda) são de atacado ou de varejo? Se tiver as duas tabelas e o pedido mínimo do atacado, a loja mostra as duas.</li>
+        <li>Quais cores e tamanhos tem cada peça? Com a lista, cada peça ganha o seletor de cor e de grade.</li>
+        <li>Vocês enviam para outras cidades? Como fica o frete?</li>
+        <li>Posso escrever "moda plus size" no título? E vocês têm o logo em arquivo?</li>
+      </ul>
     </div>
-    <div class="total-row">
-      <span>Total (<span id="bagModeLabel">Atacado</span>)</span>
-      <strong id="bagTotal">R$ 0,00</strong>
+    <div class="fx-bloco" id="fx-origem">
+      <h3>De onde veio cada coisa</h3>
+      <p>Fotos, tecido e preços: as fotos e mensagens que a sua equipe mandou no WhatsApp em 11/12. Os dois WhatsApp e o Instagram: o Linktree da loja. Nada foi inventado.</p>
     </div>
-    <button type="button" class="btn-wa-send" id="sendWaBtn" disabled>Finalizar pedido no WhatsApp</button>
+    <div class="fx-bloco">
+      <a id="fx-joao" href="https://previas-sinal.joao-jleite3.workers.dev/w?s=rochinha-confeccoes&amp;t=Oi%2C%20Jo%C3%A3o!%20Vi%20a%20loja%20da%20Rochinha%20Confec%C3%A7%C3%B5es." target="_blank" rel="noopener">Falar com o João</a>
+    </div>
+    <div class="fx-bloco" id="fx-remover">
+      <p class="fx-nota">Não quer esta prévia no ar? Responda REMOVER e ela sai em até 24 h.</p>
+    </div>
   </div>
-</aside>
-
-<div class="toast" id="toast">Peça adicionada à sacola!</div>
+</dialog>
 
 <script>
-const PRODUCTS = [
-  {
-    id: 'calca-musgo',
-    cat: 'calca',
-    catLabel: 'Calça · Tecido Micro Roma',
-    badge: 'Tecido Micro Roma',
-    name: 'Calça Micro Roma',
-    desc: 'Cintura alta em tecido Micro Roma encorpado com cós anatômico estruturado, friso frontal e caimento que não marca.',
-    img: 'img/calca-verde-musgo.jpg',
-    varejo: 75.00,
-    atacado: 75.00,
-    colors: [
-      { name: 'Verde Musgo', hex: '#23443C' },
-      { name: 'Preto', hex: '#1F1F1F' },
-      { name: 'Azul Marinho', hex: '#1E2C47' }
-    ],
-    sizes: ['M', 'G', 'GG', 'G1', 'G2', 'G3']
-  },
-  {
-    id: 'capri-marinho',
-    cat: 'capri',
-    catLabel: 'Maria João · Tecido Micro Roma',
-    badge: 'Tecido Micro Roma',
-    name: 'Maria João Micro Roma',
-    desc: 'Modelagem Maria João clássica em tecido Micro Roma com bolsos faca funcionais, cós firme e detalhe lateral com botão na barra.',
-    img: 'img/capri-azul-marinho.jpg',
-    varejo: 50.00,
-    atacado: 50.00,
-    colors: [
-      { name: 'Azul Marinho', hex: '#1E2C47' },
-      { name: 'Preto', hex: '#1F1F1F' },
-      { name: 'Verde Musgo', hex: '#23443C' }
-    ],
-    sizes: ['M', 'G', 'GG', 'G1', 'G2', 'G3']
-  },
-  {
-    id: 'bermuda-rose',
-    cat: 'bermuda',
-    catLabel: 'Bermuda · Tecido Micro Roma',
-    badge: 'Tecido Micro Roma',
-    name: 'Bermuda Micro Roma',
-    desc: 'Bermuda em tecido Micro Roma confortável com cós anatômico, bolsos laterais e fenda discreta na barra.',
-    img: 'img/bermuda-rose.jpg',
-    varejo: 45.00,
-    atacado: 45.00,
-    colors: [
-      { name: 'Rosé', hex: '#C68282' },
-      { name: 'Preto', hex: '#1F1F1F' },
-      { name: 'Azul Marinho', hex: '#1E2C47' }
-    ],
-    sizes: ['M', 'G', 'GG', 'G1', 'G2', 'G3']
-  }
-];
+// No site publicado: MODO_PREVIA = false e apagar #foxer, #foxer-painel e [data-fx-abrir] (o JS da prévia tem guarda)
+window.MODO_PREVIA = true;
+const LOJA = { nome: 'Rochinha Confecções', whats: '5511986877662' };
+// Produtos e preços = fatos.json (mensagem da loja de 11/12/2026). Nenhuma cor ou grade inventada.
+const PRODUTOS = {
+  'calca': { nome: 'Calça Micro Roma', preco: 75, img: 'img/calca.jpg' },
+  'maria-joao': { nome: 'Maria João Micro Roma', preco: 50, img: 'img/maria-joao.jpg' },
+  'bermuda': { nome: 'Bermuda Micro Roma', preco: 45, img: 'img/bermuda.jpg' }
+};
+// espaço inquebrável depois do "R$": na bolha estreita (390 px) o valor não se separa do símbolo
+const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+const $ = s => document.querySelector(s);
+const sacola = {}; // id -> quantidade
 
-let mode = 'atacado';
-let currentCat = 'todas';
-let vendor = { phone: '5511986877662', name: 'Atendimento Principal' };
-const state = {};
-PRODUCTS.forEach(p => {
-  state[p.id] = { color: p.colors[0].name, size: 'G', qty: 1 };
+// ----- Cards: quantidade e adicionar -----
+document.querySelectorAll('.card').forEach(card => {
+  const out = card.querySelector('output');
+  card.querySelector('[data-menos]').addEventListener('click', () => { out.value = Math.max(1, +out.value - 1); });
+  card.querySelector('[data-mais]').addEventListener('click', () => { out.value = +out.value + 1; });
+  card.querySelector('.btn-add').addEventListener('click', () => {
+    const id = card.dataset.id;
+    sacola[id] = (sacola[id] || 0) + (+out.value || 1);
+    out.value = 1;
+    desenharSacola();
+    avisar();
+  });
 });
-let bag = [];
 
-const fmt = v => 'R$ ' + v.toFixed(2).replace('.', ',');
-
-function renderProducts() {
-  const grid = document.getElementById('productGrid');
-  const list = currentCat === 'todas' ? PRODUCTS : PRODUCTS.filter(p => p.cat === currentCat);
-  grid.innerHTML = list.map(p => {
-    const st = state[p.id];
-    const price = mode === 'atacado' ? p.atacado : p.varejo;
-    const tagTxt = mode === 'atacado' ? 'Atacado · Micro Roma' : 'Varejo · Micro Roma';
-    return `
-      <article class="card">
-        <div class="card-img">
-          <img src="${p.img}" alt="${p.name} — Rochinha Confecções" loading="lazy">
-          <span class="card-tag">${p.badge}</span>
-        </div>
-        <div class="card-body">
-          <span class="card-cat">${p.catLabel}</span>
-          <h3 class="card-title">${p.name}</h3>
-          <p class="card-desc">${p.desc}</p>
-          <div class="price-row">
-            <span class="price-val">${fmt(price)}</span>
-            <span class="price-tag">${tagTxt}</span>
-          </div>
-          <div>
-            <span class="opt-label">Cor: ${st.color}</span>
-            <div class="swatches">
-              ${p.colors.map(c => `
-                <button type="button" class="swatch ${st.color === c.name ? 'active' : ''}"
-                  onclick="setColor('${p.id}','${c.name}')">
-                  <i style="background:${c.hex}"></i>${c.name}
-                </button>`).join('')}
-            </div>
-          </div>
-          <div>
-            <span class="opt-label">Tamanho</span>
-            <div class="sizes">
-              ${p.sizes.map(s => `
-                <button type="button" class="size-btn ${st.size === s ? 'active' : ''}"
-                  onclick="setSize('${p.id}','${s}')">${s}</button>`).join('')}
-            </div>
-          </div>
-          <div class="add-row">
-            <div class="qty-box">
-              <button type="button" onclick="chgQty('${p.id}',-1)">−</button>
-              <span>${st.qty}</span>
-              <button type="button" onclick="chgQty('${p.id}',1)">+</button>
-            </div>
-            <button type="button" class="btn-add" onclick="addToBag('${p.id}')">Adicionar à sacola</button>
-          </div>
-        </div>
-      </article>`;
-  }).join('');
+let tAviso;
+function avisar() {
+  const t = $('#toast');
+  t.classList.add('ver');
+  clearTimeout(tAviso);
+  tAviso = setTimeout(() => t.classList.remove('ver'), 2600);
 }
 
-window.setColor = (id, c) => { state[id].color = c; renderProducts(); };
-window.setSize = (id, s) => { state[id].size = s; renderProducts(); };
-window.chgQty = (id, d) => { state[id].qty = Math.max(1, state[id].qty + d); renderProducts(); };
-
-let toastTimer;
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+function linhas() {
+  return Object.keys(sacola).filter(id => sacola[id] > 0).map(id => ({ id, ...PRODUTOS[id], qtd: sacola[id] }));
 }
 
-window.addToBag = (id) => {
-  const p = PRODUCTS.find(x => x.id === id);
-  const st = state[id];
-  const existing = bag.find(i => i.id === id && i.color === st.color && i.size === st.size);
-  if (existing) existing.qty += st.qty;
-  else bag.push({ id, name: p.name, img: p.img, color: st.color, size: st.size, qty: st.qty });
-  state[id].qty = 1;
-  renderProducts();
-  renderBag();
-  showToast('Adicionado à sacola!');
-};
+function desenharSacola() {
+  const ls = linhas();
+  const qtd = ls.reduce((a, l) => a + l.qtd, 0);
+  const sub = ls.reduce((a, l) => a + l.qtd * l.preco, 0);
+  $('#openBagBtn').classList.toggle('tem', qtd > 0);
+  $('#sacolaQtd').textContent = qtd;
+  $('#openBagBtn').setAttribute('aria-label', `Abrir a sacola, ${qtd} ${qtd === 1 ? 'peça' : 'peças'}`);
+  $('#itens').innerHTML = ls.length ? ls.map(l => `
+    <div class="item">
+      <img src="${l.img}" alt="" width="56" height="70">
+      <div><b>${l.nome}</b><small class="preco">${l.qtd} × ${brl(l.preco)}</small></div>
+      <div class="qtd" role="group" aria-label="Quantidade de ${l.nome}"><button type="button" data-id="${l.id}" data-d="-1" aria-label="Diminuir">−</button><output>${l.qtd}</output><button type="button" data-id="${l.id}" data-d="1" aria-label="Aumentar">+</button></div>
+    </div>`).join('') : '<p class="vazia">A sacola está vazia. Escolha uma peça e toque em Adicionar.</p>';
+  $('#subtotal').textContent = brl(sub);
+  $('#total').textContent = brl(sub);
+  $('#enviarBtn').disabled = !ls.length;
+}
+$('#itens').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]');
+  if (!b) return;
+  sacola[b.dataset.id] = Math.max(0, sacola[b.dataset.id] + +b.dataset.d);
+  desenharSacola();
+});
 
-window.removeFromBag = (idx) => {
-  bag.splice(idx, 1);
-  renderBag();
-};
+// Texto do pedido: numerado, com subtotal, total, cores/tamanhos, nome e cidade
+function textoPedido(ls, dados) {
+  const sub = ls.reduce((a, l) => a + l.qtd * l.preco, 0);
+  const t = [`Olá, ${LOJA.nome}! Quero fazer este pedido:`, ''];
+  ls.forEach((l, i) => t.push(`${i + 1}. ${l.nome} · ${l.qtd} × ${brl(l.preco)} = ${brl(l.qtd * l.preco)}`));
+  t.push('', `Subtotal: ${brl(sub)}`, `Total: ${brl(sub)}`);
+  // numa confecção o pedido sem cor e tamanho não serve: a linha sempre aparece
+  // o marcador "(a cliente escreve aqui)" só aparece na bolha de exemplo; no texto real a linha
+  // fica vazia para a cliente completar no próprio WhatsApp
+  t.push('', `Cores e tamanhos: ${dados.obs || (dados.demo ? '(a cliente escreve aqui)' : '')}`);
+  if (dados.nome) t.push(`Nome: ${dados.nome}`);
+  if (dados.cidade) t.push(`Cidade: ${dados.cidade}`);
+  return t.join('\n');
+}
 
-function renderBag() {
-  const totalQty = bag.reduce((a, b) => a + b.qty, 0);
-  document.getElementById('bagCount').textContent = totalQty;
-  document.getElementById('bagModeLabel').textContent = mode === 'atacado' ? 'Atacado' : 'Varejo';
-  const listEl = document.getElementById('bagItems');
-  const sendBtn = document.getElementById('sendWaBtn');
-  if (!bag.length) {
-    listEl.innerHTML = '<div class="bag-empty">Sua sacola está vazia.<br>Escolha cor e tamanho de uma peça para testar o pedido pronto no WhatsApp.</div>';
-    document.getElementById('bagTotal').textContent = 'R$ 0,00';
-    sendBtn.disabled = true;
+// ----- Diálogos (nativos; Esc fecha; o foco volta para quem abriu AQUELE diálogo) -----
+function abrir(dlg, origem) { dlg._origem = origem || document.activeElement; if (!dlg.open) dlg.showModal(); }
+document.querySelectorAll('dialog').forEach(d => {
+  d.addEventListener('close', () => { const o = d._origem; if (o && o.isConnected && o.focus) o.focus(); });
+  d.addEventListener('click', e => { if (e.target === d) d.close(); }); // toque fora fecha
+  d.querySelector('[data-fechar]').addEventListener('click', () => d.close());
+});
+$('#openBagBtn').addEventListener('click', () => abrir($('#sacolaDlg')));
+$('#toastBtn').addEventListener('click', () => abrir($('#sacolaDlg'), $('#openBagBtn')));
+
+// Campo obrigatório: mensagem inline, sem alert
+function marcarErro(campo, erro, ligado) {
+  $(erro).hidden = !ligado;
+  if (ligado) $(campo).setAttribute('aria-invalid', 'true'); else $(campo).removeAttribute('aria-invalid');
+}
+$('#nome').addEventListener('input', () => marcarErro('#nome', '#nomeErro', false));
+$('#obs').addEventListener('input', () => marcarErro('#obs', '#obsErro', false));
+
+// Camada prévia: só existe se MODO_PREVIA e o painel estiverem na página.
+// No site publicado basta apagar #foxer, #foxer-painel e [data-fx-abrir]: nada abaixo quebra.
+const painel = $('#foxer-painel');
+const comPrevia = () => window.MODO_PREVIA === true && !!painel;
+
+// ----- Envio: publicado abre o wa.me; na prévia, demonstração no painel -----
+$('#enviarBtn').addEventListener('click', () => {
+  const ls = linhas();
+  if (!ls.length) return;
+  let nome = $('#nome').value.trim();
+  const obs = $('#obs').value.trim();
+  if (!comPrevia()) {
+    // publicado: nome e cores/tamanhos obrigatórios (pedido sem isso a loja não atende)
+    marcarErro('#obs', '#obsErro', !obs);
+    marcarErro('#nome', '#nomeErro', !nome);
+    if (!obs) { $('#obs').focus(); return; }
+    if (!nome) { $('#nome').focus(); return; }
+    const texto = textoPedido(ls, { obs, nome, cidade: $('#cidade').value.trim() });
+    window.open(`https://wa.me/${LOJA.whats}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
     return;
   }
-  let total = 0;
-  listEl.innerHTML = bag.map((item, idx) => {
-    const p = PRODUCTS.find(x => x.id === item.id);
-    const unit = mode === 'atacado' ? p.atacado : p.varejo;
-    const sub = unit * item.qty;
-    total += sub;
-    return `
-      <div class="bag-item">
-        <img src="${item.img}" alt="${item.name}">
-        <div>
-          <strong>${item.name}</strong>
-          <small>Cor: ${item.color} · Tam: ${item.size} · Qtd: ${item.qty}</small>
-          <button type="button" class="rm" onclick="removeFromBag(${idx})">Remover</button>
-        </div>
-        <strong>${fmt(sub)}</strong>
-      </div>`;
-  }).join('');
-  document.getElementById('bagTotal').textContent = fmt(total);
-  sendBtn.disabled = false;
+  // prévia: a demonstração segue mesmo sem os campos, para quem testa não travar.
+  // Dois textos: o da bolha (com "Ana (exemplo)" se o nome estiver vazio) e o real, que vai no
+  // link #fx-pedido-real só com o que a pessoa digitou (nada de nome falso chegando à loja).
+  const cidade = $('#cidade').value.trim();
+  const textoDemo = textoPedido(ls, { obs, nome: nome || 'Ana (exemplo)', cidade, demo: true });
+  const textoReal = textoPedido(ls, { obs, nome, cidade });
+  $('#sacolaDlg').close();
+  abrir(painel, $('#openBagBtn')); // o #enviarBtn fica dentro de um diálogo fechado
+  demonstrar(textoDemo, textoReal);
+});
+
+if (comPrevia()) {
+  document.querySelectorAll('[data-fx-abrir], [data-fx-abrir-fita]').forEach(b => b.addEventListener('click', () => abrir(painel)));
+  const demoBtn = $('#fxDemoBtn');
+  if (demoBtn) demoBtn.addEventListener('click', () => {
+    // exemplo com produtos reais quando a sacola está vazia
+    const ls = linhas().length ? linhas() : [{ ...PRODUTOS['calca'], qtd: 1 }, { ...PRODUTOS['bermuda'], qtd: 2 }];
+    const nome = $('#nome').value.trim(), cidade = $('#cidade').value.trim(), obs = $('#obs').value.trim();
+    demonstrar(textoPedido(ls, { nome: nome || 'Ana (exemplo)', cidade, obs, demo: true }),
+               textoPedido(ls, { nome, cidade, obs }));
+  });
 }
 
-document.querySelectorAll('.mode-switch button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.mode-switch button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    mode = btn.dataset.mode;
-    document.getElementById('modeNote').textContent = mode === 'atacado'
-      ? 'Tecido Micro Roma · Valores informados (no painel você pode configurar tabelas diferentes p/ atacado e varejo).'
-      : 'Tecido Micro Roma · No painel você pode definir tabela separada para varejo se quiser.';
-    renderProducts();
-    renderBag();
-  });
-});
+// texto = o que a bolha mostra; real = o que vai no wa.me da loja (sem dado de exemplo)
+function demonstrar(texto, real = texto) {
+  if (!comPrevia() || !$('#fxChat')) return;
+  const lento = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#fxChat').hidden = false;
+  $('#fxTexto').textContent = texto;
+  const d = new Date();
+  $('#fxHora').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  $('#fx-pedido-real').href = `https://wa.me/${LOJA.whats}?text=${encodeURIComponent(real)}`;
+  const demoBtn = $('#fxDemoBtn');
+  if (demoBtn) demoBtn.textContent = 'Ver de novo';
+  $('#fxBolha').hidden = lento;
+  $('#fxDigitando').hidden = !lento;
+  // rola até a conversa; o "gratuita e sem compromisso" está logo abaixo da bolha
+  $('#fxChat').scrollIntoView({ block: 'start' });
+  if (lento) setTimeout(() => { $('#fxDigitando').hidden = true; $('#fxBolha').hidden = false; }, 1200);
+}
 
-document.querySelectorAll('#catFilters button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('#catFilters button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentCat = btn.dataset.cat;
-    renderProducts();
-  });
-});
+desenharSacola();
 
-document.querySelectorAll('.vendor-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.vendor-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    vendor = { phone: btn.dataset.phone, name: btn.dataset.vname };
-  });
-});
-
-const drawer = document.getElementById('bagDrawer');
-const backdrop = document.getElementById('backdrop');
-function openBag() { document.getElementById('toast').classList.remove('show'); drawer.classList.add('open'); backdrop.classList.add('open'); }
-function closeBag() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
-document.getElementById('openBagBtn').addEventListener('click', openBag);
-document.getElementById('closeBagBtn').addEventListener('click', closeBag);
-backdrop.addEventListener('click', closeBag);
-
-document.getElementById('sendWaBtn').addEventListener('click', () => {
-  if (!bag.length) return;
-  const lines = [
-    `Olá, Rochinha Confecções (${vendor.name})! Montei este pedido no catálogo (${mode === 'atacado' ? 'Atacado' : 'Varejo'}):`,
-    ''
-  ];
-  bag.forEach((it, i) => {
-    lines.push(`${i + 1}. ${it.name} — Cor: ${it.color} | Tam: ${it.size} | Qtd: ${it.qty}`);
-  });
-  lines.push('', 'Pode confirmar a disponibilidade e o frete?');
-  const url = `https://wa.me/${vendor.phone}?text=${encodeURIComponent(lines.join('\n'))}`;
-  window.open(url, '_blank', 'noopener');
-});
-
-renderProducts();
-renderBag();
-
-if (location.hostname.endsWith('github.io') && !/[?&]nt=1/.test(location.search)) {
+// Contador de visita (só no endereço publicado das v2; ?nt=1 não conta)
+if (location.hostname === 'joao-jleite.github.io' && !/[?&]nt=1/.test(location.search) && navigator.sendBeacon) {
   navigator.sendBeacon('https://previas-sinal.joao-jleite3.workers.dev/v?s=rochinha-confeccoes');
 }
 </script>
