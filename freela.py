@@ -46,7 +46,9 @@ const lim=s=>s.replace(/[=;&?|]/g,' ').replace(/\s+/g,' ').trim();
 const out=[];
 for (const x of rows) {
   if (/wds-ic-(read|delivered|sent|pending|clock|time|check|dblcheck)/.test(x.innerHTML)) continue;
-  let t=x.innerText.split('\n').map(s=>s.trim()).filter(Boolean);
+  // 16/12/2026: o WhatsApp Web passou a pôr "N mensagens não lidas" antes do título; sem tirar essa linha,
+  // a conversa não lida (justamente quem espera resposta) caía no teste da hora e sumia da olhada.
+  let t=x.innerText.split('\n').map(s=>s.trim()).filter(s=>s && !/^\d+ mensage(m|ns) não lidas?$/i.test(s));
   if (t.length && t[0].length===1) t=t.slice(1);
   const hora=t[1]||'';
   if (!/^\d\d:\d\d$/.test(hora) && hora!=='Ontem') continue;
