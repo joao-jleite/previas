@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Élbria Joias · Prata 925 e semijoias</title>
+<meta name="description" content="51 peças com o preço do catálogo, e a lista pronta no WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Élbria Joias">
+<meta property="og:title" content="Élbria Joias: prata 925 e folheados a ouro 18K">
+<meta property="og:description" content="51 peças com o preço do catálogo, e a lista pronta no WhatsApp.">
+<meta property="og:url" content="https://joao-jleite.github.io/previas/elbria-joias/">
+<meta property="og:image" content="https://joao-jleite.github.io/previas/elbria-joias/cartao.jpg?v=v4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="description" content="Cestas e presentes personalizados com entrega em São Paulo, Valinhos, Indaiatuba e região. Pedidos pelo WhatsApp.">
+<meta name="theme-color" content="#130C07">
+<meta name="robots" content="noindex">
+<style>
+/* Fontes locais (licença OFL), recortadas para latim */
+@font-face{font-family:"Hanken";src:url(fontes/hanken-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bodoni";src:url(fontes/bodoni-var.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Bodoni";src:url(fontes/bodoni-italic-var.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+
+:root{
+  /* fundo = tema do Linktree da loja (#130c07); marrom da marca #4B2F1A no fatos.json */
+  --bg:#130C07; --bg2:#1A120C; --linha:rgba(236,224,206,.12);
+  --marca:#4B2F1A;
+  /* âmbar tirado da madeira das fotos (#BE9B5C), clareado para contraste no escuro */
+  --ouro:#D6B072; --ouro-forte:#E7C68C;
+  --txt:#F2EAE0; --txt2:rgba(242,234,224,.66); --txt3:rgba(242,234,224,.45);
+  --pad:20px;
+  --serif:"Bodoni",Didot,"Bodoni 72",Georgia,serif;
+  --sans:"Hanken",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+
+/* Fita da prévia */
+.fita{background:#000;color:var(--txt3);font-size:12px;letter-spacing:.02em;text-align:center;padding:7px 12px;border-bottom:1px solid var(--linha)}
+
+/* Cabeçalho fixo com desfoque */
+.topo{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
+  height:60px;padding:0 var(--pad);
+  background:rgba(19,12,7,.62);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.topo.rolou{border-bottom-color:var(--linha);background:rgba(19,12,7,.78)}
+.marca{display:flex;align-items:baseline;gap:10px}
+.marca b{font:500 27px/1 var(--serif);letter-spacing:-.01em;font-variation-settings:"opsz" 40}
+.marca span{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--ouro)}
+.topo nav{display:none}
+.btn-topo{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid rgba(214,176,114,.55);color:var(--ouro-forte);font-size:14px;font-weight:600;transition:background .2s,color .2s}
+.btn-topo:active,.btn-topo:hover{background:var(--ouro);color:#1A1008}
+.btn-topo svg{width:16px;height:16px}
+
+/* Abertura: a foto é a estrela */
+.abre{position:relative;margin-top:-60px;min-height:min(70svh,600px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.abre-foto{position:absolute;inset:0;z-index:-2}
+.abre-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.06);animation:respira 14s ease-out forwards}
+@keyframes respira{to{transform:scale(1)}}
+/* escurece o topo (cabeçalho) e a base (texto) para o contraste ficar garantido */
+.abre::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(19,12,7,.55) 0%,rgba(19,12,7,0) 22%,rgba(19,12,7,0) 38%,rgba(19,12,7,.72) 62%,var(--bg) 92%)}
+.abre-txt{padding:0 var(--pad) 26px;width:100%}
+.sobre-t{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--ouro);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sobre-t::before{content:"";width:22px;height:1px;background:var(--ouro)}
+h1{font:400 38px/1.04 var(--serif);letter-spacing:-.015em;font-variation-settings:"opsz" 96;max-width:12ch;text-wrap:balance}
+h1 em{font-style:italic;color:var(--ouro-forte)}
+.abre-txt p{color:var(--txt2);font-size:16px;margin:12px 0 20px;max-width:32ch}
+.acoes{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;font-size:15px;font-weight:600;letter-spacing:.01em;transition:transform .15s,background .2s,color .2s,border-color .2s}
+.btn:active{transform:scale(.98)}
+.btn-ouro{background:var(--ouro);color:#1A1008}
+.btn-ouro:hover{background:var(--ouro-forte)}
+.btn-linha{border:1px solid rgba(242,234,224,.35);color:var(--txt)}
+.btn-linha:hover{border-color:var(--txt)}
+.btn svg{width:18px;height:18px;flex:none}
+.acoes .btn{flex:1}
+
+/* Faixa de regiões */
+.regioes{display:grid;gap:8px;padding:0 0 18px;font-size:14px;color:var(--txt2)}
+.regioes::-webkit-scrollbar{display:none}
+.regioes b{color:var(--txt);font-weight:600}
+.regioes i{font-style:normal;color:var(--ouro)}
+
+/* Seções */
+.secao{padding:30px 0 8px}
+.cab{padding:0 var(--pad);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.cab small{display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--ouro);margin-bottom:10px}
+h2{font:400 32px/1.06 var(--serif);letter-spacing:-.01em;font-variation-settings:"opsz" 72;text-wrap:balance}
+h2 em{font-style:italic;color:var(--ouro-forte)}
+.setas{display:none;gap:8px}
+.seta{width:46px;height:46px;border:1px solid var(--linha);display:grid;place-items:center;transition:border-color .2s,background .2s}
+.seta:hover{border-color:var(--ouro)}
+.seta:disabled{opacity:.3;cursor:default}
+.seta svg{width:18px;height:18px}
+
+/* Carrossel horizontal com cartões grandes */
+.trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);padding:6px var(--pad) 26px;scrollbar-width:none;overscroll-behavior-x:contain}
+.trilho::-webkit-scrollbar{display:none}
+.card{flex:0 0 78%;max-width:340px;scroll-snap-align:start;position:relative}
+.card-foto{position:relative;aspect-ratio:4/5;overflow:visible}
+/* brilho: cópia desfocada da própria foto atrás do cartão */
+.card-foto .halo{position:absolute;inset:8% 6% -4%;width:88%;height:96%;object-fit:cover;filter:blur(28px) saturate(1.5);opacity:.38;z-index:0;pointer-events:none}
+.card-foto .principal{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 70%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card-foto .moldura{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.card:hover .principal{transform:scale(1.02)}
+.card-linha{display:block;font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);margin-bottom:9px}
+.card-info{padding:16px 0 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 12px}
+.card h3{grid-column:1/-1}
+.card h3{font:400 23px/1.12 var(--serif);font-variation-settings:"opsz" 40;letter-spacing:-.005em}
+.preco{font-size:18px;font-weight:600;color:var(--ouro-forte);white-space:nowrap}
+.preco small{font-size:13px;font-weight:400;color:var(--txt3);margin-left:4px}
+.card .quero{height:44px;padding:0 18px;border:1px solid rgba(214,176,114,.45);color:var(--ouro-forte);font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s,border-color .2s}
+.card .quero:hover,.card .quero:active{background:var(--ouro);color:#1A1008;border-color:var(--ouro)}
+.progresso{margin:0 var(--pad);height:1px;background:var(--linha);position:relative}
+.progresso i{position:absolute;left:0;top:-1px;height:3px;background:var(--ouro);width:20%;transition:transform .2s linear}
+
+/* Como pedir + entrega */
+.pedir{padding:56px var(--pad) 40px}
+.pedir .cab{padding:0}
+.passos{list-style:none;margin:26px 0 30px;border-top:1px solid var(--linha)}
+.passos li{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:18px 0;border-bottom:1px solid var(--linha)}
+.passos span{font:italic 400 22px/1 var(--serif);color:var(--ouro)}
+.passos b{display:block;font-weight:600;font-size:16px;margin-bottom:2px}
+.passos p{color:var(--txt2);font-size:14.5px}
+.entrega{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linha);border:1px solid var(--linha)}
+.entrega div{background:var(--bg2);padding:16px 14px}
+.entrega dt{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);margin-bottom:6px}
+.entrega dd{font-size:14.5px;line-height:1.45}
+.entrega dd small{display:block;color:var(--txt3);font-size:12.5px;margin-top:3px}
+.entrega .largo{grid-column:1/-1}
+.lojas{margin-top:26px;display:grid;gap:1px;background:var(--linha);border:1px solid var(--linha)}
+.lojas a{background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:16px 14px;transition:background .2s}
+.lojas a:hover,.lojas a:active{background:var(--bg2)}
+.lojas b{font-weight:600;display:block}
+.lojas small{color:var(--txt3);font-size:13px}
+.lojas svg{width:18px;height:18px;color:var(--ouro)}
+.rodape{padding:28px var(--pad) 110px;border-top:1px solid var(--linha);color:var(--txt3);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rodape b{font:500 20px/1 var(--serif);color:var(--txt)}
+
+/* Barra fixa do WhatsApp no celular */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(19,12,7,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--linha);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.barra.ver{transform:none}
+.barra .btn{width:100%}
+
+/* Folha de pedido */
+.veu{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s}
+.folha{position:fixed;z-index:60;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;background:#1B130D;border-top:1px solid rgba(214,176,114,.3);transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.75,.2,1);padding:0 var(--pad) calc(20px + env(safe-area-inset-bottom))}
+.aberta .veu{opacity:1;pointer-events:auto}
+.aberta .folha{transform:none}
+.folha-pega{width:40px;height:4px;background:rgba(242,234,224,.25);margin:10px auto 14px}
+.folha-prod{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--linha)}
+.folha-prod img{width:76px;height:95px;object-fit:cover;object-position:50% 70%}
+.folha-prod h4{font:400 22px/1.1 var(--serif)}
+.folha-prod p{color:var(--ouro-forte);font-weight:600;margin-top:4px}
+.fechar{width:40px;height:40px;display:grid;place-items:center;align-self:start;color:var(--txt2)}
+.fechar svg{width:20px;height:20px}
+.campo{margin-top:18px}
+.campo>span{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);margin-bottom:9px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes label{position:relative}
+.opcoes input{position:absolute;opacity:0;pointer-events:none}
+.opcoes label span{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--linha);font-size:14px;transition:border-color .2s,background .2s,color .2s;cursor:pointer}
+.opcoes input:checked+span{border-color:var(--ouro);background:rgba(214,176,114,.12);color:var(--ouro-forte)}
+.opcoes input:focus-visible+span{outline:2px solid var(--ouro);outline-offset:2px}
+.campo input[type=date],.campo input[type=text]{width:100%;height:46px;background:transparent;border:1px solid var(--linha);color:var(--txt);padding:0 12px;font:inherit;font-size:15px;color-scheme:dark}
+.campo input:focus{outline:none;border-color:var(--ouro)}
+.nota{color:var(--txt3);font-size:12.5px;margin-top:8px}
+.folha .btn{width:100%;margin-top:22px}
+
+/* Entradas suaves ao rolar */
+.sobe{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.sobe.in{opacity:1;transform:none}
+.trilho .card.sobe{transition-delay:calc(var(--i,0) * 70ms)}
+@media (prefers-reduced-motion:reduce){
+  .sobe{opacity:1;transform:none;transition:none}
+  .abre-foto img{animation:none;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* Telas largas */
+@media (min-width:900px){
+  :root{--pad:56px}
+  .topo{height:72px}
+  .marca b{font-size:32px}
+  .topo nav{display:flex;gap:34px;font-size:14px;color:var(--txt2)}
+  .topo nav a:hover{color:var(--txt)}
+  .abre{margin-top:0;min-height:calc(100svh - 106px);max-height:820px;align-items:center}
+  .abre-foto{left:44%}
+  .abre::after{background:linear-gradient(90deg,var(--bg) 44%,rgba(19,12,7,.6) 52%,rgba(19,12,7,0) 66%),linear-gradient(0deg,var(--bg) 0%,rgba(19,12,7,0) 22%)}
+  .abre-txt{max-width:640px;padding-bottom:40px}
+  h1{font-size:76px}
+  .abre-txt p{font-size:18px}
+  .acoes .btn{flex:0 0 auto;padding:0 28px}
+  h2{font-size:48px}
+  .setas{display:flex}
+  .card{flex:0 0 340px}
+  .card h3{font-size:25px}
+  .pedir{display:grid;grid-template-columns:1fr 1fr;gap:20px 80px;align-items:start}
+  .pedir .cab{padding:0;grid-column:1/-1;margin:0}
+  .passos{margin:10px 0 0}
+  .entrega-col{margin-top:10px}
+  .barra{display:none}
+  .rodape{padding-bottom:40px}
+  .folha{left:50%;right:auto;bottom:auto;top:50%;width:480px;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:transform .35s,opacity .35s;border:1px solid rgba(214,176,114,.3);padding-top:16px}
+  .aberta .folha{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .folha-pega{display:none}
+}
+</style>
+<style>/* cores da loja (sobrepõem as da Miloca) */:root{--bg:#08120F;--bg2:#0C1A16;--marca:#003B35;--ouro:#D9BE84;--ouro-forte:#E9D29E}
+/* bloco de pedido: canto reto, uma cor de acento, herda a letra da direção */
+.pf{padding:44px var(--pad,20px) 40px;background:var(--pf-bg);color:var(--pf-txt)}
+.pf-in{max-width:880px;margin:0 auto}
+.pf .pf-sobre{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--pf-mute)}
+.pf h2{font-size:30px;line-height:1.08;font-weight:700;letter-spacing:-.03em;margin-top:8px}
+.pf .pf-sub{font-size:15px;color:var(--pf-mute);margin-top:8px;max-width:46ch}
+.pf-grupo{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pf-ac-forte,var(--pf-ac));margin:26px 0 4px}
+.pf-lista{list-style:none;border-top:1px solid var(--pf-line)}
+.pf-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--pf-line)}
+.pf-item b{display:block;font-size:15.5px;font-weight:600;line-height:1.25}
+.pf-item small{display:block;font-size:13px;color:var(--pf-mute);margin-top:2px}
+.pf-item .vl{font-size:14.5px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.pf-qt{display:flex;align-items:center;border:1.5px solid var(--pf-line);height:40px}
+.pf-qt button{width:40px;height:38px;font-size:19px;color:inherit;background:none;border:0;cursor:pointer}
+.pf-qt span{min-width:22px;text-align:center;font-weight:700;font-size:14px}
+.pf-qt.zero span,.pf-qt.zero .menos{display:none}
+.pf-qt.zero{border-color:var(--pf-ac);background:var(--pf-ac);color:var(--pf-ac-txt)}
+.pf-campos{display:grid;gap:14px;margin-top:26px}
+.pf-campos label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.pf-campos input,.pf-campos select{width:100%;height:46px;padding:0 12px;border:1.5px solid var(--pf-line);background:var(--pf-campo,transparent);color:inherit;border-radius:0;font:inherit}
+.pf-resumo{display:flex;justify-content:space-between;align-items:baseline;margin-top:24px;padding-top:14px;border-top:1px solid var(--pf-line);font-size:14px;color:var(--pf-mute)}
+.pf-resumo b{font-size:20px;color:var(--pf-txt);font-variant-numeric:tabular-nums}
+.pf-enviar{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;margin-top:16px;background:var(--pf-ac);color:var(--pf-ac-txt);font-weight:700;font-size:15.5px;text-decoration:none}
+.pf-enviar.off{opacity:.45;pointer-events:none}
+.pf-nota{font-size:12.5px;color:var(--pf-mute);margin-top:10px;text-align:center}
+@media (min-width:900px){.pf{padding:72px 48px}.pf h2{font-size:44px}.pf-lista{columns:2;column-gap:48px}.pf-item{break-inside:avoid}.pf-campos{grid-template-columns:1fr 1fr}}
+*{font-family:"Hanken",system-ui,-apple-system,sans-serif!important}em{font-style:normal}h1,h2,.marca b{font-weight:700!important;letter-spacing:-.03em}.marca span{letter-spacing:.18em}.sobe{opacity:1!important;transform:none!important}.quero,#barra-link{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.rodape-b{padding:28px 20px 110px;font-size:13px;color:var(--txt3);text-align:center}:root{--pf-bg:#0C1A16;--pf-txt:#F2EAE0;--pf-mute:rgba(242,234,224,.62);--pf-line:rgba(236,224,206,.16);--pf-ac:#D9BE84;--pf-ac-txt:#14110C;--pf-campo:rgba(255,255,255,.04);--pf-ac-forte:#D9BE84}</style>
+</head>
+<body>
+<div class="fita">Prévia gratuita da Foxer · não é o site oficial</div>
+<header class="topo" id="topo">
+  <a class="marca" href="#"><b>Élbria</b><span>Joias</span></a>
+  <nav><a href="#pecas">Linhas</a><a href="#pedido">Peças</a></nav>
+  <a class="btn-topo" href="#pedido"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="16" height="16"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Pedir</a>
+</header>
+<main>
+  <section class="abre">
+    <div class="abre-foto"><img src="fotos/semijoias-02.jpg" alt="Correntes folheadas a ouro e prata usadas com jeans, foto do catálogo da Élbria" fetchpriority="high" style="object-position:50% 42%"></div>
+    <div class="abre-txt">
+      <div class="sobre-t">Joias e semijoias · SBC</div>
+      <h1>Prata 925 e folheados a ouro 18K</h1>
+      <p>Anéis, brincos, colares e pulseiras com o preço de cada peça. Escolha e peça pelo WhatsApp.</p>
+      <div class="acoes"><a class="btn btn-ouro" href="#pecas">Ver as peças</a><a class="btn btn-linha" href="https://wa.me/5511930878821?text=Ol%C3%A1%2C%20%C3%89lbria%21%20Vim%20pelo%20site." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="19" height="19"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> WhatsApp</a></div>
+    </div>
+  </section>
+  <section class="secao" id="pecas">
+    <div class="cab"><div><small>Do catálogo</small><h2>Escolha a linha</h2></div></div>
+    <div class="trilho" id="trilho">
+  <article class="card"><div class="card-foto"><img class="halo" src="fotos/semijoias-02.jpg" alt="" aria-hidden="true"><img class="principal" src="fotos/semijoias-02.jpg" alt="Semijoias, foto do catálogo da Élbria" style="object-position:50% 45%"><span class="moldura"></span></div>
+    <div class="card-info"><h3><span class="card-linha">Folheados a ouro 18K e prata</span>Semijoias</h3><div class="preco">a partir de R$ 18,48</div>
+      <a class="quero" href="#l-semijoias">Ver a linha</a></div></article>
+  <article class="card"><div class="card-foto"><img class="halo" src="fotos/masculina-02.jpg" alt="" aria-hidden="true"><img class="principal" src="fotos/masculina-02.jpg" alt="Linha Masculina, foto do catálogo da Élbria" style="object-position:50% 40%"><span class="moldura"></span></div>
+    <div class="card-info"><h3><span class="card-linha">Correntes e pulseiras</span>Linha Masculina</h3><div class="preco">a partir de R$ 19,50</div>
+      <a class="quero" href="#l-linha-masculina">Ver a linha</a></div></article>
+  <article class="card"><div class="card-foto"><img class="halo" src="fotos/trevo-02.jpg" alt="" aria-hidden="true"><img class="principal" src="fotos/trevo-02.jpg" alt="Linha Trevo, foto do catálogo da Élbria" style="object-position:50% 50%"><span class="moldura"></span></div>
+    <div class="card-info"><h3><span class="card-linha">Brincos, chokers e pulseira</span>Linha Trevo</h3><div class="preco">a partir de R$ 16,97</div>
+      <a class="quero" href="#l-linha-trevo">Ver a linha</a></div></article>
+  <article class="card"><div class="card-foto"><img class="halo" src="fotos/prata925-02.jpg" alt="" aria-hidden="true"><img class="principal" src="fotos/prata925-02.jpg" alt="Prata 925, foto do catálogo da Élbria" style="object-position:50% 70%"><span class="moldura"></span></div>
+    <div class="card-info"><h3><span class="card-linha">Brincos, pingentes, anéis e colar</span>Prata 925</h3><div class="preco">a partir de R$ 29,10</div>
+      <a class="quero" href="#l-prata-925">Ver a linha</a></div></article></div>
+  </section>
+<section class="pf" id="pedido"><div class="pf-in">
+  <p class="pf-sobre">Catálogo</p><h2>Todas as peças</h2><p class="pf-sub">Preço de cada peça como está no catálogo da loja. Adicione e envie a lista pronta.</p>
+  <p class="pf-grupo">Semijoias</p><ul class="pf-lista"><li class="pf-item"><div><b>Anel regulável - folheado a Prata 925</b><small>Cód. EL055</small><div class="vl">R$ 33,98</div></div><div class="pf-qt zero" data-id="el055"><button class="menos" data-pf="el055" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el055" data-d="1" aria-label="Pôr Anel regulável - folheado a Prata 925">+</button></div></li><li class="pf-item"><div><b>Anel regulável - folheado a ouro 18K</b><small>Cód. EL057</small><div class="vl">R$ 34,80</div></div><div class="pf-qt zero" data-id="el057"><button class="menos" data-pf="el057" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el057" data-d="1" aria-label="Pôr Anel regulável - folheado a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Anel regulável - folheado a ouro 18K</b><small>Cód. EL058</small><div class="vl">R$ 35,80</div></div><div class="pf-qt zero" data-id="el058"><button class="menos" data-pf="el058" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el058" data-d="1" aria-label="Pôr Anel regulável - folheado a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Anel regulável - folheado a Prata 925</b><small>Cód. EL061</small><div class="vl">R$ 31,98</div></div><div class="pf-qt zero" data-id="el061"><button class="menos" data-pf="el061" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el061" data-d="1" aria-label="Pôr Anel regulável - folheado a Prata 925">+</button></div></li><li class="pf-item"><div><b>Pulseira folheada a ouro - elos circulares</b><small>Cód. EL065</small><div class="vl">R$ 18,48</div></div><div class="pf-qt zero" data-id="el065"><button class="menos" data-pf="el065" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el065" data-d="1" aria-label="Pôr Pulseira folheada a ouro - elos circulares">+</button></div></li><li class="pf-item"><div><b>Pulseira folheada a ouro 18K - coração liso</b><small>Cód. EL067</small><div class="vl">R$ 29,60</div></div><div class="pf-qt zero" data-id="el067"><button class="menos" data-pf="el067" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el067" data-d="1" aria-label="Pôr Pulseira folheada a ouro 18K - coração liso">+</button></div></li><li class="pf-item"><div><b>Colar folheado a ouro 18K - Cristais em esferas</b><small>Cód. EL074</small><div class="vl">R$ 32,98</div></div><div class="pf-qt zero" data-id="el074"><button class="menos" data-pf="el074" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el074" data-d="1" aria-label="Pôr Colar folheado a ouro 18K - Cristais em esferas">+</button></div></li><li class="pf-item"><div><b>Pulseira folheada a ouro - Multi fios com cristal</b><small>Cód. EL076</small><div class="vl">R$ 29,60</div></div><div class="pf-qt zero" data-id="el076"><button class="menos" data-pf="el076" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el076" data-d="1" aria-label="Pôr Pulseira folheada a ouro - Multi fios com cristal">+</button></div></li><li class="pf-item"><div><b>Brinco folheado a ouro 18K - argola de elos</b><small>Cód. EL079</small><div class="vl">R$ 28,54</div></div><div class="pf-qt zero" data-id="el079"><button class="menos" data-pf="el079" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el079" data-d="1" aria-label="Pôr Brinco folheado a ouro 18K - argola de elos">+</button></div></li><li class="pf-item"><div><b>Trio de argolas folheada a Prata 925</b><small>Cód. EL082</small><div class="vl">R$ 32,98</div></div><div class="pf-qt zero" data-id="el082"><button class="menos" data-pf="el082" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el082" data-d="1" aria-label="Pôr Trio de argolas folheada a Prata 925">+</button></div></li><li class="pf-item"><div><b>Pulseira folheada a ouro 18K - duplo corações</b><small>Cód. EL083</small><div class="vl">R$ 29,60</div></div><div class="pf-qt zero" data-id="el083"><button class="menos" data-pf="el083" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el083" data-d="1" aria-label="Pôr Pulseira folheada a ouro 18K - duplo corações">+</button></div></li><li class="pf-item"><div><b>Argola com ponto de luz - folheada a ouro 18K</b><small>Cód. EL087</small><div class="vl">R$ 19,64</div></div><div class="pf-qt zero" data-id="el087"><button class="menos" data-pf="el087" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el087" data-d="1" aria-label="Pôr Argola com ponto de luz - folheada a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Argola lisa folheada a ouro 18K</b><small>Cód. EL088</small><div class="vl">R$ 26,30</div></div><div class="pf-qt zero" data-id="el088"><button class="menos" data-pf="el088" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el088" data-d="1" aria-label="Pôr Argola lisa folheada a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Dupla de argolas folheadas a ouro 18K</b><small>Cód. EL089</small><div class="vl">R$ 36,18</div></div><div class="pf-qt zero" data-id="el089"><button class="menos" data-pf="el089" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el089" data-d="1" aria-label="Pôr Dupla de argolas folheadas a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Colar elos ovais lisos G - folheado a ouro 18K</b><small>Cód. EL093</small><div class="vl">R$ 30,76</div></div><div class="pf-qt zero" data-id="el093"><button class="menos" data-pf="el093" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el093" data-d="1" aria-label="Pôr Colar elos ovais lisos G - folheado a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Colar de elos lisos P - folheado a ouro 18K</b><small>Cód. EL094</small><div class="vl">R$ 19,64</div></div><div class="pf-qt zero" data-id="el094"><button class="menos" data-pf="el094" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el094" data-d="1" aria-label="Pôr Colar de elos lisos P - folheado a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Choker feminino folheado a ouro 18K</b><small>Cód. EL096</small><div class="vl">R$ 39,66</div></div><div class="pf-qt zero" data-id="el096"><button class="menos" data-pf="el096" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el096" data-d="1" aria-label="Pôr Choker feminino folheado a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Brinco flor ponto de luz - folheado a prata 925</b><small>Cód. EL102</small><div class="vl">R$ 24,48</div></div><div class="pf-qt zero" data-id="el102"><button class="menos" data-pf="el102" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el102" data-d="1" aria-label="Pôr Brinco flor ponto de luz - folheado a prata 925">+</button></div></li></ul><p class="pf-grupo">Prata 925</p><ul class="pf-lista"><li class="pf-item"><div><b>Pingente círculo fio torcido 11mm</b><small>Cód. EL012</small><div class="vl">R$ 49,90</div></div><div class="pf-qt zero" data-id="el012"><button class="menos" data-pf="el012" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el012" data-d="1" aria-label="Pôr Pingente círculo fio torcido 11mm">+</button></div></li><li class="pf-item"><div><b>Anel solitário zircônia 4mm aro cristal - aro 18</b><small>Cód. EL013</small><div class="vl">R$ 68,85</div></div><div class="pf-qt zero" data-id="el013"><button class="menos" data-pf="el013" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el013" data-d="1" aria-label="Pôr Anel solitário zircônia 4mm aro cristal - aro 18">+</button></div></li><li class="pf-item"><div><b>Brinco zircônia 3mm cristal</b><small>Cód. EL014</small><div class="vl">R$ 33,14</div></div><div class="pf-qt zero" data-id="el014"><button class="menos" data-pf="el014" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el014" data-d="1" aria-label="Pôr Brinco zircônia 3mm cristal">+</button></div></li><li class="pf-item"><div><b>Brinco zircônia 4mm cristal</b><small>Cód. EL015</small><div class="vl">R$ 36,70</div></div><div class="pf-qt zero" data-id="el015"><button class="menos" data-pf="el015" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el015" data-d="1" aria-label="Pôr Brinco zircônia 4mm cristal">+</button></div></li><li class="pf-item"><div><b>Brinco argola coração 17mm</b><small>Cód. EL016</small><div class="vl">R$ 44,70</div></div><div class="pf-qt zero" data-id="el016"><button class="menos" data-pf="el016" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el016" data-d="1" aria-label="Pôr Brinco argola coração 17mm">+</button></div></li><li class="pf-item"><div><b>Brinco coração liso 4mm</b><small>Cód. EL019</small><div class="vl">R$ 29,50</div></div><div class="pf-qt zero" data-id="el019"><button class="menos" data-pf="el019" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el019" data-d="1" aria-label="Pôr Brinco coração liso 4mm">+</button></div></li><li class="pf-item"><div><b>Brinco bolinha 4mm</b><small>Cód. EL020</small><div class="vl">R$ 40,90</div></div><div class="pf-qt zero" data-id="el020"><button class="menos" data-pf="el020" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el020" data-d="1" aria-label="Pôr Brinco bolinha 4mm">+</button></div></li><li class="pf-item"><div><b>Brinco bolinha 3mm</b><small>Cód. EL021</small><div class="vl">R$ 34,30</div></div><div class="pf-qt zero" data-id="el021"><button class="menos" data-pf="el021" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el021" data-d="1" aria-label="Pôr Brinco bolinha 3mm">+</button></div></li><li class="pf-item"><div><b>Brinco bolinha 5mm</b><small>Cód. EL022</small><div class="vl">R$ 50,70</div></div><div class="pf-qt zero" data-id="el022"><button class="menos" data-pf="el022" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el022" data-d="1" aria-label="Pôr Brinco bolinha 5mm">+</button></div></li><li class="pf-item"><div><b>Brinco círculo vazado zircônia 8mm cristal 3mm</b><small>Cód. EL023</small><div class="vl">R$ 70,54</div></div><div class="pf-qt zero" data-id="el023"><button class="menos" data-pf="el023" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el023" data-d="1" aria-label="Pôr Brinco círculo vazado zircônia 8mm cristal 3mm">+</button></div></li><li class="pf-item"><div><b>Brinco zircônia 5mm cristal</b><small>Cód. EL024</small><div class="vl">R$ 40,82</div></div><div class="pf-qt zero" data-id="el024"><button class="menos" data-pf="el024" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el024" data-d="1" aria-label="Pôr Brinco zircônia 5mm cristal">+</button></div></li><li class="pf-item"><div><b>Brinco coração duplo 6mm</b><small>Cód. EL025</small><div class="vl">R$ 29,10</div></div><div class="pf-qt zero" data-id="el025"><button class="menos" data-pf="el025" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el025" data-d="1" aria-label="Pôr Brinco coração duplo 6mm">+</button></div></li><li class="pf-item"><div><b>Pingente coração vazado</b><small>Cód. EL026</small><div class="vl">R$ 32,64</div></div><div class="pf-qt zero" data-id="el026"><button class="menos" data-pf="el026" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el026" data-d="1" aria-label="Pôr Pingente coração vazado">+</button></div></li><li class="pf-item"><div><b>Brinco infinito clássico</b><small>Cód. EL027</small><div class="vl">R$ 30,72</div></div><div class="pf-qt zero" data-id="el027"><button class="menos" data-pf="el027" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el027" data-d="1" aria-label="Pôr Brinco infinito clássico">+</button></div></li><li class="pf-item"><div><b>Pingente espírito santo cravejado 14mm</b><small>Cód. EL028</small><div class="vl">R$ 54,58</div></div><div class="pf-qt zero" data-id="el028"><button class="menos" data-pf="el028" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el028" data-d="1" aria-label="Pôr Pingente espírito santo cravejado 14mm">+</button></div></li><li class="pf-item"><div><b>Colar veneziana 45cm com zircônia 5x7</b><small>Cód. EL031</small><div class="vl">R$ 171,12</div></div><div class="pf-qt zero" data-id="el031"><button class="menos" data-pf="el031" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el031" data-d="1" aria-label="Pôr Colar veneziana 45cm com zircônia 5x7">+</button></div></li><li class="pf-item"><div><b>Pulseira 18cm elo cadeado c/ coração</b><small>Cód. EL034</small><div class="vl">R$ 101,40</div></div><div class="pf-qt zero" data-id="el034"><button class="menos" data-pf="el034" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el034" data-d="1" aria-label="Pôr Pulseira 18cm elo cadeado c/ coração">+</button></div></li><li class="pf-item"><div><b>Pingente gota zircônia 6mm</b><small>Cód. EL035</small><div class="vl">R$ 35,50</div></div><div class="pf-qt zero" data-id="el035"><button class="menos" data-pf="el035" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el035" data-d="1" aria-label="Pôr Pingente gota zircônia 6mm">+</button></div></li></ul><p class="pf-grupo">Linha Trevo</p><ul class="pf-lista"><li class="pf-item"><div><b>Brinco trevo preto e branco banhado a ouro 18K</b><small>Cód. [&#x27;EL103&#x27;, &#x27;EL104&#x27;]</small><div class="vl">R$ 19,97</div></div><div class="pf-qt zero" data-id="el103"><button class="menos" data-pf="el103" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el103" data-d="1" aria-label="Pôr Brinco trevo preto e branco banhado a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Brinco trevo preto e branco banhado a prata 925</b><small>Cód. [&#x27;EL105&#x27;, &#x27;EL106&#x27;]</small><div class="vl">R$ 19,97</div></div><div class="pf-qt zero" data-id="el105"><button class="menos" data-pf="el105" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el105" data-d="1" aria-label="Pôr Brinco trevo preto e branco banhado a prata 925">+</button></div></li><li class="pf-item"><div><b>Pulseira trevo preto - folheado a ouro 18K</b><small>Cód. EL116</small><div class="vl">R$ 34,50</div></div><div class="pf-qt zero" data-id="el116"><button class="menos" data-pf="el116" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el116" data-d="1" aria-label="Pôr Pulseira trevo preto - folheado a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Choker trevo branco folheado a ouro 18K</b><small>Cód. EL114</small><div class="vl">R$ 44,48</div></div><div class="pf-qt zero" data-id="el114"><button class="menos" data-pf="el114" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el114" data-d="1" aria-label="Pôr Choker trevo branco folheado a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Choker trevo preto folheado a ouro 18K</b><small>Cód. EL113</small><div class="vl">R$ 44,48</div></div><div class="pf-qt zero" data-id="el113"><button class="menos" data-pf="el113" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el113" data-d="1" aria-label="Pôr Choker trevo preto folheado a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Choker trevo preto folheado a prata 925</b><small>Cód. EL109</small><div class="vl">R$ 44,48</div></div><div class="pf-qt zero" data-id="el109"><button class="menos" data-pf="el109" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el109" data-d="1" aria-label="Pôr Choker trevo preto folheado a prata 925">+</button></div></li><li class="pf-item"><div><b>Brinco trevo duplo - folheado a ouro 18K</b><small>Cód. EL108</small><div class="vl">R$ 16,97</div></div><div class="pf-qt zero" data-id="el108"><button class="menos" data-pf="el108" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el108" data-d="1" aria-label="Pôr Brinco trevo duplo - folheado a ouro 18K">+</button></div></li></ul><p class="pf-grupo">Linha Masculina</p><ul class="pf-lista"><li class="pf-item"><div><b>Corrente longo cartier - folheado a ouro 18K</b><small>Cód. EL112</small><div class="vl">R$ 34,97</div></div><div class="pf-qt zero" data-id="el112"><button class="menos" data-pf="el112" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el112" data-d="1" aria-label="Pôr Corrente longo cartier - folheado a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Pulseira fita - folheada a ouro 18K</b><small>Cód. EL118</small><div class="vl">R$ 19,50</div></div><div class="pf-qt zero" data-id="el118"><button class="menos" data-pf="el118" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el118" data-d="1" aria-label="Pôr Pulseira fita - folheada a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Pulseira cartier masculina - folheada a prata 925</b><small>Cód. EL117</small><div class="vl">R$ 29,50</div></div><div class="pf-qt zero" data-id="el117"><button class="menos" data-pf="el117" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el117" data-d="1" aria-label="Pôr Pulseira cartier masculina - folheada a prata 925">+</button></div></li><li class="pf-item"><div><b>Corrente cartier Masculina - folheado a prata 925</b><small>Cód. EL115</small><div class="vl">R$ 40,00</div></div><div class="pf-qt zero" data-id="el115"><button class="menos" data-pf="el115" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el115" data-d="1" aria-label="Pôr Corrente cartier Masculina - folheado a prata 925">+</button></div></li></ul><p class="pf-grupo">Promoção</p><ul class="pf-lista"><li class="pf-item"><div><b>Conjunto colar e brinco - folheado a ouro 18K</b><small>Cód. EL046</small><div class="vl">R$ 48,78</div></div><div class="pf-qt zero" data-id="el046"><button class="menos" data-pf="el046" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el046" data-d="1" aria-label="Pôr Conjunto colar e brinco - folheado a ouro 18K">+</button></div></li><li class="pf-item"><div><b>Brinco folheado a Prata 925 - Borboleta com pérola</b><small>Cód. EL042</small><div class="vl">R$ 39,88</div></div><div class="pf-qt zero" data-id="el042"><button class="menos" data-pf="el042" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el042" data-d="1" aria-label="Pôr Brinco folheado a Prata 925 - Borboleta com pérola">+</button></div></li><li class="pf-item"><div><b>Pulseira folheada a Prata 925 - colorida</b><small>Cód. EL051</small><div class="vl">R$ 23,08</div></div><div class="pf-qt zero" data-id="el051"><button class="menos" data-pf="el051" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el051" data-d="1" aria-label="Pôr Pulseira folheada a Prata 925 - colorida">+</button></div></li><li class="pf-item"><div><b>Pulseira folheada a Prata 925 - navete vermelho</b><small>Cód. EL053</small><div class="vl">R$ 25,30</div></div><div class="pf-qt zero" data-id="el053"><button class="menos" data-pf="el053" data-d="-1" aria-label="Tirar">−</button><span>0</span><button data-pf="el053" data-d="1" aria-label="Pôr Pulseira folheada a Prata 925 - navete vermelho">+</button></div></li></ul>
+  <div class="pf-campos"><div><label for="pf-obs">Aro, cor ou observação</label><input id="pf-obs" type="text" placeholder="Ex.: anel aro 16; brinco trevo preto"></div><div><label for="pf-bairro">Bairro e cidade para a entrega</label><input id="pf-bairro" type="text" placeholder="Ex.: Rudge Ramos, SBC"></div></div>
+  <div class="pf-resumo"><span id="pf-conta"></span><b id="pf-total"></b></div>
+  <a class="pf-enviar off" id="pf-enviar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="19" height="19"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Enviar no WhatsApp</a>
+  <p class="pf-nota" id="pf-para"></p>
+</div></section>
+  <section class="pedir" id="como">
+    <div class="cab"><div><small>Como pedir</small><h2>Do catálogo ao seu pulso, pelo WhatsApp</h2></div></div>
+    <ol class="passos">
+      <li><span>1</span><div><b>Escolha as peças</b><p>51 peças em 5 linhas, cada uma com o preço do catálogo da loja.</p></div></li>
+      <li><span>2</span><div><b>Mande no WhatsApp</b><p>A mensagem vai pronta, com código, quantidade e total.</p></div></li>
+      <li><span>3</span><div><b>Receba em casa</b><p>Entregas por UberFlash e 99, a partir de São Bernardo do Campo.</p></div></li>
+    </ol>
+  </section>
+</main>
+<footer class="rodape-b">Élbria Joias · @elbriajoias · São Bernardo do Campo/SP · prévia feita pela Foxer com os catálogos públicos da loja</footer>
+<div class="barra ver" id="barra"><a class="btn btn-ouro" id="barra-link" href="#pedido"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="19" height="19"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span> Pedir pelo WhatsApp</span></a></div>
+
+<script>
+// Bloco de pedido: monta a mensagem e o link do WhatsApp da loja a cada mudança
+(function(){
+  const C={"itens": [{"id": "el055", "nome": "Anel regulável - folheado a Prata 925", "preco": 33.98, "grupo": "Semijoias", "desc": "Cód. EL055"}, {"id": "el057", "nome": "Anel regulável - folheado a ouro 18K", "preco": 34.8, "grupo": "Semijoias", "desc": "Cód. EL057"}, {"id": "el058", "nome": "Anel regulável - folheado a ouro 18K", "preco": 35.8, "grupo": "Semijoias", "desc": "Cód. EL058"}, {"id": "el061", "nome": "Anel regulável - folheado a Prata 925", "preco": 31.98, "grupo": "Semijoias", "desc": "Cód. EL061"}, {"id": "el065", "nome": "Pulseira folheada a ouro - elos circulares", "preco": 18.48, "grupo": "Semijoias", "desc": "Cód. EL065"}, {"id": "el067", "nome": "Pulseira folheada a ouro 18K - coração liso", "preco": 29.6, "grupo": "Semijoias", "desc": "Cód. EL067"}, {"id": "el074", "nome": "Colar folheado a ouro 18K - Cristais em esferas", "preco": 32.98, "grupo": "Semijoias", "desc": "Cód. EL074"}, {"id": "el076", "nome": "Pulseira folheada a ouro - Multi fios com cristal", "preco": 29.6, "grupo": "Semijoias", "desc": "Cód. EL076"}, {"id": "el079", "nome": "Brinco folheado a ouro 18K - argola de elos", "preco": 28.54, "grupo": "Semijoias", "desc": "Cód. EL079"}, {"id": "el082", "nome": "Trio de argolas folheada a Prata 925", "preco": 32.98, "grupo": "Semijoias", "desc": "Cód. EL082"}, {"id": "el083", "nome": "Pulseira folheada a ouro 18K - duplo corações", "preco": 29.6, "grupo": "Semijoias", "desc": "Cód. EL083"}, {"id": "el087", "nome": "Argola com ponto de luz - folheada a ouro 18K", "preco": 19.64, "grupo": "Semijoias", "desc": "Cód. EL087"}, {"id": "el088", "nome": "Argola lisa folheada a ouro 18K", "preco": 26.3, "grupo": "Semijoias", "desc": "Cód. EL088"}, {"id": "el089", "nome": "Dupla de argolas folheadas a ouro 18K", "preco": 36.18, "grupo": "Semijoias", "desc": "Cód. EL089"}, {"id": "el093", "nome": "Colar elos ovais lisos G - folheado a ouro 18K", "preco": 30.76, "grupo": "Semijoias", "desc": "Cód. EL093"}, {"id": "el094", "nome": "Colar de elos lisos P - folheado a ouro 18K", "preco": 19.64, "grupo": "Semijoias", "desc": "Cód. EL094"}, {"id": "el096", "nome": "Choker feminino folheado a ouro 18K", "preco": 39.66, "grupo": "Semijoias", "desc": "Cód. EL096"}, {"id": "el102", "nome": "Brinco flor ponto de luz - folheado a prata 925", "preco": 24.48, "grupo": "Semijoias", "desc": "Cód. EL102"}, {"id": "el012", "nome": "Pingente círculo fio torcido 11mm", "preco": 49.9, "grupo": "Prata 925", "desc": "Cód. EL012"}, {"id": "el013", "nome": "Anel solitário zircônia 4mm aro cristal - aro 18", "preco": 68.85, "grupo": "Prata 925", "desc": "Cód. EL013"}, {"id": "el014", "nome": "Brinco zircônia 3mm cristal", "preco": 33.14, "grupo": "Prata 925", "desc": "Cód. EL014"}, {"id": "el015", "nome": "Brinco zircônia 4mm cristal", "preco": 36.7, "grupo": "Prata 925", "desc": "Cód. EL015"}, {"id": "el016", "nome": "Brinco argola coração 17mm", "preco": 44.7, "grupo": "Prata 925", "desc": "Cód. EL016"}, {"id": "el019", "nome": "Brinco coração liso 4mm", "preco": 29.5, "grupo": "Prata 925", "desc": "Cód. EL019"}, {"id": "el020", "nome": "Brinco bolinha 4mm", "preco": 40.9, "grupo": "Prata 925", "desc": "Cód. EL020"}, {"id": "el021", "nome": "Brinco bolinha 3mm", "preco": 34.3, "grupo": "Prata 925", "desc": "Cód. EL021"}, {"id": "el022", "nome": "Brinco bolinha 5mm", "preco": 50.7, "grupo": "Prata 925", "desc": "Cód. EL022"}, {"id": "el023", "nome": "Brinco círculo vazado zircônia 8mm cristal 3mm", "preco": 70.54, "grupo": "Prata 925", "desc": "Cód. EL023"}, {"id": "el024", "nome": "Brinco zircônia 5mm cristal", "preco": 40.82, "grupo": "Prata 925", "desc": "Cód. EL024"}, {"id": "el025", "nome": "Brinco coração duplo 6mm", "preco": 29.1, "grupo": "Prata 925", "desc": "Cód. EL025"}, {"id": "el026", "nome": "Pingente coração vazado", "preco": 32.64, "grupo": "Prata 925", "desc": "Cód. EL026"}, {"id": "el027", "nome": "Brinco infinito clássico", "preco": 30.72, "grupo": "Prata 925", "desc": "Cód. EL027"}, {"id": "el028", "nome": "Pingente espírito santo cravejado 14mm", "preco": 54.58, "grupo": "Prata 925", "desc": "Cód. EL028"}, {"id": "el031", "nome": "Colar veneziana 45cm com zircônia 5x7", "preco": 171.12, "grupo": "Prata 925", "desc": "Cód. EL031"}, {"id": "el034", "nome": "Pulseira 18cm elo cadeado c/ coração", "preco": 101.4, "grupo": "Prata 925", "desc": "Cód. EL034"}, {"id": "el035", "nome": "Pingente gota zircônia 6mm", "preco": 35.5, "grupo": "Prata 925", "desc": "Cód. EL035"}, {"id": "el103", "nome": "Brinco trevo preto e branco banhado a ouro 18K", "preco": 19.97, "grupo": "Linha Trevo", "desc": "Cód. ['EL103', 'EL104']"}, {"id": "el105", "nome": "Brinco trevo preto e branco banhado a prata 925", "preco": 19.97, "grupo": "Linha Trevo", "desc": "Cód. ['EL105', 'EL106']"}, {"id": "el116", "nome": "Pulseira trevo preto - folheado a ouro 18K", "preco": 34.5, "grupo": "Linha Trevo", "desc": "Cód. EL116"}, {"id": "el114", "nome": "Choker trevo branco folheado a ouro 18K", "preco": 44.48, "grupo": "Linha Trevo", "desc": "Cód. EL114"}, {"id": "el113", "nome": "Choker trevo preto folheado a ouro 18K", "preco": 44.48, "grupo": "Linha Trevo", "desc": "Cód. EL113"}, {"id": "el109", "nome": "Choker trevo preto folheado a prata 925", "preco": 44.48, "grupo": "Linha Trevo", "desc": "Cód. EL109"}, {"id": "el108", "nome": "Brinco trevo duplo - folheado a ouro 18K", "preco": 16.97, "grupo": "Linha Trevo", "desc": "Cód. EL108"}, {"id": "el112", "nome": "Corrente longo cartier - folheado a ouro 18K", "preco": 34.97, "grupo": "Linha Masculina", "desc": "Cód. EL112"}, {"id": "el118", "nome": "Pulseira fita - folheada a ouro 18K", "preco": 19.5, "grupo": "Linha Masculina", "desc": "Cód. EL118"}, {"id": "el117", "nome": "Pulseira cartier masculina - folheada a prata 925", "preco": 29.5, "grupo": "Linha Masculina", "desc": "Cód. EL117"}, {"id": "el115", "nome": "Corrente cartier Masculina - folheado a prata 925", "preco": 40.0, "grupo": "Linha Masculina", "desc": "Cód. EL115"}, {"id": "el046", "nome": "Conjunto colar e brinco - folheado a ouro 18K", "preco": 48.78, "grupo": "Promoção", "desc": "Cód. EL046"}, {"id": "el042", "nome": "Brinco folheado a Prata 925 - Borboleta com pérola", "preco": 39.88, "grupo": "Promoção", "desc": "Cód. EL042"}, {"id": "el051", "nome": "Pulseira folheada a Prata 925 - colorida", "preco": 23.08, "grupo": "Promoção", "desc": "Cód. EL051"}, {"id": "el053", "nome": "Pulseira folheada a Prata 925 - navete vermelho", "preco": 25.3, "grupo": "Promoção", "desc": "Cód. EL053"}], "unidades": [{"nome": "Élbria Joias", "num": "5511930878821", "exibir": "(11) 93087-8821"}], "campos": [{"id": "obs", "rotulo": "Aro, cor ou observação", "ph": "Ex.: anel aro 16; brinco trevo preto"}, {"id": "bairro", "rotulo": "Bairro e cidade para a entrega", "ph": "Ex.: Rudge Ramos, SBC"}], "ola": "Olá, Élbria! Quero estas peças:", "pergunta": "Como fica a entrega por UberFlash ou 99?", "toggle": false, "singular": "peça", "plural": "peças", "vazio": "Nenhuma peça ainda", "semItem": "", "semItemOk": false, "barra": "Enviar pedido"}, Q={};
+  const brl=v=>v==null?"sob consulta":v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+  const $=s=>document.querySelector(s);
+  const unid=()=>{const s=document.querySelector(".pf-unid");return C.unidades[s?+s.value:0]};
+  function atualiza(){
+    let n=0,tot=0,consulta=false,linhas=[];
+    C.itens.forEach(it=>{const q=Q[it.id]||0;if(!q)return;n+=q;
+      if(it.preco==null)consulta=true;else tot+=it.preco*q;
+      linhas.push(`• ${C.toggle?"":q+"x "}${it.nome}${it.preco==null?"":" — "+brl(it.preco*q)}`)});
+    document.querySelectorAll(".pf-qt").forEach(b=>{const q=Q[b.dataset.id]||0;b.classList.toggle("zero",!q);b.querySelector("span").textContent=q});
+    $("#pf-total").textContent=n?(tot?brl(tot)+(consulta?" + itens sob consulta":""):"a combinar"):"—";
+    $("#pf-conta").textContent=n?`${n} ${n>1?C.plural:C.singular}`:C.vazio;
+    let m=C.ola+"\n\n"+(linhas.join("\n")||C.semItem);
+    if(tot)m+=`\n\nTotal: ${brl(tot)}`;
+    C.campos.forEach(c=>{const v=($("#pf-"+c.id).value||"").trim();if(v)m+=`\n${c.rotulo}: ${c.tipo==="date"?v.split("-").reverse().join("/"):v}`});
+    if(C.pergunta)m+="\n"+C.pergunta;
+    const href=`https://wa.me/${unid().num}?text=${encodeURIComponent(m)}`;
+    $("#pf-enviar").href=href;$("#pf-enviar").classList.toggle("off",!n&&!C.semItemOk);
+    $("#pf-para").textContent=`Vai para ${unid().nome} · ${unid().exibir}`;
+    const bl=document.getElementById("barra-link");
+    if(bl&&n){bl.href=href;bl.target="_blank";bl.lastChild.textContent=` ${C.barra} (${n})`;}
+  }
+  document.addEventListener("click",ev=>{
+    const b=ev.target.closest("[data-pf]");if(!b)return;ev.preventDefault();
+    const id=b.dataset.pf,d=+b.dataset.d;Q[id]=Math.max(0,(Q[id]||0)+d);
+    if(C.toggle)Q[id]=Math.min(1,Q[id]);
+    if(b.dataset.ir)document.getElementById("pedido").scrollIntoView({behavior:"smooth"});
+    atualiza();
+  });
+  document.addEventListener("input",ev=>{if(ev.target.closest(".pf-campos,.pf-unid"))atualiza()});
+  document.addEventListener("change",ev=>{if(ev.target.closest(".pf-unid")){document.querySelectorAll(".pf-unid").forEach(s=>s.value=ev.target.value);atualiza()}});
+  atualiza();
+})();
+</script>
+<script>// visita: só no endereço público e nunca em teste (?nt=1)
+if(/github\.io$/.test(location.hostname)&&!/[?&]nt=1/.test(location.search)&&navigator.sendBeacon)navigator.sendBeacon('https://previas-sinal.joao-jleite3.workers.dev/v?s=elbria-joias');</script>
+</body></html>
