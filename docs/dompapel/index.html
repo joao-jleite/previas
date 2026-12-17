@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dompapel · Topo de bolo e papelaria personalizada em Guarulhos</title>
+<meta name="description" content="Topos de bolo com o nome e o tema da festa, em Guarulhos. Encomende pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Dompapel">
+<meta property="og:title" content="Dompapel: topo de bolo e papelaria personalizada">
+<meta property="og:description" content="Topos de bolo com o nome e o tema da festa, em Guarulhos. Encomende pelo WhatsApp.">
+<meta property="og:url" content="https://joao-jleite.github.io/previas/dompapel/">
+<meta property="og:image" content="https://joao-jleite.github.io/previas/dompapel/cartao.jpg?v=v4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#2E4A4D">
+<meta name="robots" content="noindex">
+<style>
+/* Direção D, "app de pedido" (aprovada pelo João para cestas em 16/12/2026). Fonte local, sem requisição externa. */
+@font-face{font-family:"Schibsted";src:url("fontes/schibsted.ttf") format("truetype");font-weight:400 900;font-display:swap}
+:root{
+  --marca:#2E4A4D;--marca-2:#3F6266;--areia:#CDF3F3;--suave:#EFFEFE;
+  --tinta:#1B130D;--texto:#3A3029;--apagado:#7A6E66;--linha:#ECE7E2;--fundo:#FFFFFF;--chao:#F5F2EF;--raio:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Schibsted",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--fundo);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Fita da prévia: única parte que fala com a dona; abre o painel */
+.fita{display:block;width:100%;background:var(--tinta);color:#EDE6DF;font-size:12px;letter-spacing:.01em;text-align:center;padding:7px 12px}
+.fita b{font-weight:600}.fita u{text-underline-offset:2px;opacity:.8}
+
+.topo{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--linha)}
+.topo-in{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.marca{display:flex;align-items:center;gap:10px;min-width:0}
+.selo{width:38px;height:38px;border-radius:50%;background:var(--marca);color:var(--areia);display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:-.04em;flex:none;overflow:hidden}
+.selo img{width:100%;height:100%;object-fit:cover}
+.marca-txt{min-width:0}
+.marca-nome{font-weight:800;font-size:17px;color:var(--tinta);letter-spacing:-.02em;line-height:1.1}
+.marca-sub{font-size:12px;color:var(--apagado);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo .esp{flex:1}
+.btn-sacola{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--chao);transition:background .15s,transform .1s}
+.btn-sacola:active{transform:scale(.94);background:var(--areia)}
+.btn-sacola svg{width:21px;height:21px}
+.badge{position:absolute;top:-2px;right:-2px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--marca);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #fff;transform:scale(0);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.badge.on{transform:scale(1)}
+
+.ferr{max-width:1200px;margin:0 auto;padding:12px 16px 4px;display:grid;gap:10px}
+.regiao{display:flex;align-items:center;gap:8px;position:relative}
+.regiao>svg{width:18px;height:18px;flex:none;color:var(--marca)}
+.regiao .rot{font-size:12px;color:var(--apagado);line-height:1.1}
+.regiao .val{font-weight:700;color:var(--tinta);font-size:15px;display:flex;align-items:center;gap:4px}
+.regiao .val svg{width:14px;height:14px}
+.regiao select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.regiao.uma .val svg{display:none}
+.busca{display:flex;align-items:center;gap:8px;background:var(--chao);border-radius:var(--raio);padding:0 12px;height:44px;border:1.5px solid transparent;transition:border-color .15s,background .15s}
+.busca:focus-within{border-color:var(--marca);background:#fff}
+.busca svg{width:18px;height:18px;color:var(--apagado);flex:none}
+.busca input{border:0;background:none;outline:0;width:100%;font-size:15px}
+.busca input::placeholder{color:#9A8F87}
+
+.app{max-width:1200px;margin:0 auto;padding:0 16px 120px;display:grid;grid-template-columns:minmax(0,1fr);gap:0 40px}
+main{min-width:0}
+
+/* Capa: foto real da loja */
+.capa{position:relative;margin:12px 0 0;border-radius:var(--raio);overflow:hidden;aspect-ratio:16/10;background:var(--marca)}
+.capa img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,0) 30%,rgba(20,12,6,.55) 60%,rgba(20,12,6,.88) 100%)}
+.capa-txt{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;color:#fff}
+.capa-txt .tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.02em;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:4px 9px;border-radius:20px;margin-bottom:8px}
+.capa-txt h1{font-size:25px;line-height:1.08;font-weight:800;letter-spacing:-.025em;max-width:15ch}
+.capa-txt p{font-size:13px;opacity:.92;margin-top:6px;line-height:1.35}
+
+.info{display:flex;margin:14px 0 4px;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
+.info div{flex:1;padding:10px;text-align:center;border-left:1px solid var(--linha)}
+.info div:first-child{border-left:0}
+.info b{display:block;font-size:13px;color:var(--tinta);font-weight:700;line-height:1.2}
+.info span{font-size:11.5px;color:var(--apagado);line-height:1.25;display:block;margin-top:2px}
+
+/* Mais pedidas: carrossel só com o que tem foto real */
+.dest-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}
+.dest-h h2{font-size:19px;font-weight:800;color:var(--tinta);letter-spacing:-.02em}
+.dest-h span{font-size:12.5px;color:var(--apagado)}
+.carro{display:flex;gap:12px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.carro::-webkit-scrollbar{display:none}
+.card{flex:none;width:152px;scroll-snap-align:start}
+.card .ft{position:relative;aspect-ratio:4/5;border-radius:var(--raio);overflow:hidden;background:var(--chao)}
+.card .ft img{width:100%;height:100%;object-fit:cover}
+.card .mais{position:absolute;right:8px;bottom:8px}
+.card h3{font-size:14px;font-weight:700;color:var(--tinta);margin-top:8px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .pr{font-size:13.5px;font-weight:700;color:var(--tinta);margin-top:2px}
+.card .pr small{font-weight:500;color:var(--apagado);font-size:11.5px}
+
+.abas{position:sticky;top:59px;z-index:20;background:#fff;margin:14px -16px 0;padding:0 16px;border-bottom:1px solid var(--linha);display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.aba{flex:none;padding:13px 0 11px;font-weight:600;font-size:14.5px;color:var(--apagado);border-bottom:2.5px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap}
+.aba.on{color:var(--tinta);border-color:var(--marca)}
+
+.sec{padding-top:22px;scroll-margin-top:110px}
+.sec h2{font-size:19px;font-weight:800;color:var(--tinta);letter-spacing:-.02em}
+.sec .sub{font-size:13px;color:var(--apagado);margin-top:2px}
+.grupo{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--marca);padding-top:18px}
+.lista{list-style:none;margin-top:4px}
+.item{display:grid;grid-template-columns:1fr 112px;gap:14px;padding:16px 0;border-bottom:1px solid var(--linha);align-items:start}
+.item-txt{min-width:0;display:flex;flex-direction:column;min-height:112px}
+.item h3{font-size:16px;font-weight:700;color:var(--tinta);letter-spacing:-.01em;line-height:1.2}
+.item .desc{font-size:13px;color:var(--apagado);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item.aberto .desc{-webkit-line-clamp:unset}
+.preco{margin-top:auto;padding-top:8px;font-size:15.5px;font-weight:700;color:var(--tinta)}
+.preco small{font-size:12px;font-weight:500;color:var(--apagado)}
+.thumb{position:relative;width:112px;height:112px}
+.thumb img{width:112px;height:112px;object-fit:cover;object-position:50% 60%;border-radius:var(--raio);background:var(--chao)}
+.thumb .mais{position:absolute;right:-6px;bottom:-6px}
+/* item sem foto: linha de texto com o + ao lado, como num app de delivery */
+.item.sem{grid-template-columns:1fr 40px;align-items:center}
+.item.sem .item-txt{min-height:0}
+.vsel{margin-top:8px;max-width:100%;height:34px;border:1.5px solid var(--linha);border-radius:17px;padding:0 30px 0 12px;font-size:12.5px;font-weight:600;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A6E66' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/14px;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
+.mais{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--marca);box-shadow:0 2px 8px rgba(27,19,13,.18),0 0 0 1px rgba(27,19,13,.06);display:grid;place-items:center;transition:transform .12s,background .15s,color .15s}
+.mais svg{width:18px;height:18px}
+.mais:active{transform:scale(.9)}
+.mais.tem{background:var(--marca);color:#fff;font-weight:700;font-size:14px}
+.vazio{padding:30px 0;color:var(--apagado);display:none}
+
+.bloco{margin-top:28px;padding:22px 18px;background:var(--chao);border-radius:var(--raio)}
+.bloco h2{font-size:19px;font-weight:800;color:var(--tinta);letter-spacing:-.02em}
+.passos{list-style:none;display:grid;gap:12px;margin-top:14px;counter-reset:p}
+.passos li{display:flex;gap:12px;align-items:center;font-weight:600;color:var(--tinta);font-size:15px}
+.passos li::before{counter-increment:p;content:counter(p);width:28px;height:28px;border-radius:50%;background:var(--marca);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.dados{margin-top:18px;border-top:1px solid #E4DDD6}
+.dado{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid #E4DDD6;font-size:14px}
+.dado:last-child{border-bottom:0}
+.dado dt{color:var(--apagado);font-size:13px}
+.dado dd{color:var(--tinta)}
+.unid{display:grid;gap:8px;margin-top:14px}
+.unid a{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:12px 14px;text-decoration:none;color:var(--tinta);font-weight:600;font-size:14px}
+.unid a span{font-weight:500;color:var(--apagado);font-size:13px}
+.rodape{margin-top:26px;font-size:12px;color:var(--apagado);text-align:center}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;transform:translateY(120%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 30%)}
+.barra button{width:100%;height:54px;border-radius:12px;background:var(--marca);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:700;font-size:15.5px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.barra .qt{background:rgba(255,255,255,.18);border-radius:8px;min-width:28px;height:28px;display:grid;place-items:center;font-size:13px;padding:0 7px}
+.barra.on{transform:none}
+
+/* Folhas que sobem de baixo: sacola, pedido no WhatsApp e painel da prévia */
+.veu{position:fixed;inset:0;background:rgba(20,12,6,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.veu.on{opacity:1;pointer-events:auto}
+.sacola,.folha{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-radius:18px 18px 0 0;max-height:88vh;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.folha{z-index:70}
+.sacola.on,.folha.on{transform:translateY(0)}
+.puxador{width:40px;height:4px;border-radius:2px;background:#D9D2CB;margin:8px auto 0}
+.sac-cab{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 12px;border-bottom:1px solid var(--linha)}
+.sac-cab h2{font-size:18px;font-weight:800;color:var(--tinta);letter-spacing:-.02em}
+.fechar{width:34px;height:34px;border-radius:50%;background:var(--chao);display:grid;place-items:center}
+.fechar svg{width:16px;height:16px}
+.sac-corpo{overflow-y:auto;padding:4px 18px 8px;flex:1}
+.sac-vazia{padding:28px 0 18px;text-align:center;color:var(--apagado);font-size:14px}
+.linha-s{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linha)}
+.linha-s .im{width:52px;height:52px;border-radius:8px;object-fit:cover;background:var(--chao);display:grid;place-items:center;color:var(--marca);font-weight:800}
+.linha-s .n{font-weight:700;font-size:14px;color:var(--tinta);line-height:1.2}
+.linha-s .p{font-size:13px;color:var(--apagado)}
+.passo{display:flex;align-items:center;border:1.5px solid var(--linha);border-radius:20px;height:34px}
+.passo button{width:32px;height:31px;display:grid;place-items:center;color:var(--marca);font-size:18px;font-weight:600}
+.passo span{min-width:18px;text-align:center;font-weight:700;font-size:14px}
+.campo{margin-top:16px}
+.campo>label,.campo>.rot{display:block;font-size:12.5px;font-weight:600;color:var(--apagado);margin-bottom:7px;text-transform:uppercase;letter-spacing:.04em}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:1.5px solid var(--linha);border-radius:10px;padding:10px;text-align:left;transition:border-color .15s,background .15s}
+.seg button b{display:block;font-size:14px;color:var(--tinta)}
+.seg button span{font-size:12px;color:var(--apagado)}
+.seg button.on{border-color:var(--marca);background:var(--suave)}
+.campo input[type=date]{width:100%;height:44px;border:1.5px solid var(--linha);border-radius:10px;padding:0 12px;background:#fff}
+.totais{margin-top:18px;padding-top:12px;border-top:1px solid var(--linha);display:grid;gap:6px;font-size:14px}
+.totais div{display:flex;justify-content:space-between;gap:12px}
+.totais .t{font-size:17px;font-weight:800;color:var(--tinta)}
+.sac-pe{padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--linha)}
+.enviar{width:100%;height:54px;border-radius:12px;background:var(--marca);color:#fff;font-weight:700;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none}
+.enviar svg{width:20px;height:20px}
+.enviar:disabled{background:#CFC6BE;cursor:not-allowed}
+.sec-btn{display:block;width:100%;margin-top:10px;text-align:center;font-weight:600;font-size:14px;color:var(--tinta);padding:10px}
+.sac-pe p{font-size:11.5px;color:var(--apagado);text-align:center;margin-top:8px}
+
+/* Simulação do pedido chegando no WhatsApp da loja (P6: não engole pedido real) */
+.zap{background:#EFEAE2;border-radius:12px;overflow:hidden;margin-top:12px}
+.zap-top{background:#075E54;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:700;font-size:14px}
+.zap-top .av{width:30px;height:30px;border-radius:50%;background:var(--areia);color:var(--marca);display:grid;place-items:center;font-size:14px;font-weight:800;overflow:hidden}
+.zap-top .av img{width:100%;height:100%;object-fit:cover}
+.zap-top small{display:block;font-weight:400;font-size:11px;opacity:.8}
+.zap-corpo{padding:14px 12px 16px}
+.bolha{background:#D9FDD3;border-radius:10px 2px 10px 10px;padding:9px 11px 18px;white-space:pre-wrap;font-size:13px;line-height:1.4;color:#111;margin-left:auto;max-width:94%;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bolha time{position:absolute;right:9px;bottom:4px;font-size:10.5px;color:#667}
+.ex{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#fff;color:#556;border-radius:6px;padding:3px 7px;margin-bottom:10px}
+.nota{font-size:13px;color:var(--apagado);margin-top:12px}
+.painel h3{font-size:15px;font-weight:700;color:var(--tinta);margin-top:16px}
+.painel p,.painel li{font-size:14px;color:var(--texto)}
+.painel ol{padding-left:18px;display:grid;gap:8px;margin-top:8px}
+
+@media (min-width:1024px){
+  body{font-size:15.5px}
+  .topo-in,.ferr{padding-left:32px;padding-right:32px}
+  .ferr{grid-template-columns:auto 420px;justify-content:space-between;align-items:center;padding-top:14px}
+  .app{grid-template-columns:minmax(0,1fr) 380px;padding:0 32px 60px}
+  .capa{aspect-ratio:auto;height:360px}
+  .capa-txt{left:32px;bottom:30px}
+  .capa-txt h1{font-size:40px;max-width:16ch}
+  .capa-txt p{font-size:15px}
+  .carro{margin:10px 0 0;padding:0 0 6px}
+  .card{width:180px}
+  .abas{margin:14px 0 0;padding:0;top:63px}
+  .lista{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+  .barra,.puxador,#sacola .fechar{display:none}
+  .sacola{position:sticky;top:84px;grid-column:2;grid-row:1 / span 20;align-self:start;transform:none;max-height:calc(100vh - 100px);border:1px solid var(--linha);border-radius:14px;box-shadow:none;margin-top:12px;z-index:5}
+  .folha{left:50%;right:auto;bottom:auto;top:50%;width:460px;border-radius:16px;transform:translate(-50%,-40%);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s}
+  .folha.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .sac-cab{padding-top:16px}
+}
+</style>
+</head>
+<body>
+
+<button class="fita" id="abrePainel"><b>Prévia gratuita da Foxer</b> · não é o site oficial · <u>saiba mais</u></button>
+
+<header class="topo">
+  <div class="topo-in">
+    <div class="marca">
+      <div class="selo" aria-hidden="true">D</div>
+      <div class="marca-txt">
+        <div class="marca-nome">Dompapel</div>
+        <div class="marca-sub">Topo de bolo e papelaria personalizada</div>
+      </div>
+    </div>
+    <div class="esp"></div>
+    <button class="btn-sacola" id="abrirTopo" aria-label="Abrir sacola">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span class="badge" id="badge">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="ferr">
+  <div class="regiao" id="regiaoBox">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+    <div>
+      <div class="rot">Feito em</div>
+      <div class="val"><span id="regiaoNome"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+    </div>
+    <label class="sr" for="regiao">Região</label>
+    <select id="regiao"></select>
+  </div>
+  <label class="busca">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+    <span class="sr">Buscar</span>
+    <input id="busca" type="search" placeholder="Buscar: jardim, ursinho, flores..." autocomplete="off">
+  </label>
+</div>
+
+<div class="app">
+  <main>
+    <section class="capa">
+      <img src="fotos/02.jpg" alt="Topo de bolo infantil no tema jardim, 2 anos, foto da Dompapel">
+      <div class="capa-txt">
+        <span class="tag">Pedidos pelo WhatsApp</span>
+        <h1>Topo de bolo com o nome e o tema da festa</h1>
+        <p>Topo de bolo e papelaria personalizada · Guarulhos/SP</p>
+      </div>
+    </section>
+
+    <div class="info"><div><b>5,4 mil</b><span>seguidores no Instagram</span></div><div><b>2 mil posts</b><span>de trabalhos mostrados</span></div><div><b>Guarulhos/SP</b><span>papelaria personalizada</span></div></div>
+
+    <div id="destBox">
+      <div class="dest-h"><h2>Trabalhos recentes</h2><span>fotos do Instagram · deslize</span></div>
+      <div class="carro" id="carro"></div>
+    </div>
+
+    <nav class="abas" id="abas" aria-label="Categorias"></nav>
+    <div id="secoes"></div>
+    <p class="vazio" id="vazio">Nada encontrado com esse nome.</p>
+
+    <section class="bloco" id="como">
+      <h2>Como pedir</h2>
+      <ol class="passos"><li>Escolha o modelo</li><li>Mande tema, nome e idade</li><li>Combine a data no WhatsApp</li></ol>
+      <dl class="dados"><div class="dado"><dt>Sobre</dt><dd>Topo de bolo e papelaria personalizada, em Guarulhos/SP.</dd></div><div class="dado"><dt>Parceria</dt><dd>Parceria com a @lojadocesrequinte.</dd></div><div class="dado"><dt>Pedido</dt><dd>Pelo WhatsApp, com o tema, o nome e a data da festa.</dd></div><div class="dado"><dt>Contato</dt><dd>@dompapell no Instagram</dd></div></dl>
+      <div class="unid" id="unid"></div>
+    </section>
+    <p class="rodape">© Dompapel · prévia feita a partir do perfil público no Instagram</p>
+  </main>
+
+  <aside class="sacola" id="sacola" aria-label="Sacola">
+    <div class="puxador"></div>
+    <div class="sac-cab">
+      <h2>Sua sacola</h2>
+      <button class="fechar" data-fecha aria-label="Fechar sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="sac-corpo">
+      <div id="itensSac"></div>
+      <div class="campo" id="campoModo">
+        <span class="rot">Como receber</span>
+        <div class="seg" id="modo"></div>
+      </div>
+      <div class="campo" id="campoPeriodo">
+        <span class="rot">Período</span>
+        <div class="seg" id="periodo"></div>
+      </div>
+      <div class="campo" id="campoData">
+        <label for="data" id="dataRot">Data</label>
+        <input type="date" id="data">
+      </div>
+      <div class="totais" id="totais"></div>
+    </div>
+    <div class="sac-pe">
+      <button class="enviar" id="enviar" disabled>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        <span>Enviar pedido no WhatsApp</span>
+      </button>
+      <p id="paraQuem"></p>
+    </div>
+  </aside>
+</div>
+
+<!-- Pedido chegando no WhatsApp da loja (modo prévia) -->
+<aside class="folha" id="sim" aria-label="Pedido no WhatsApp">
+  <div class="puxador"></div>
+  <div class="sac-cab"><h2>Seu pedido no WhatsApp</h2>
+    <button class="fechar" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sac-corpo">
+    <div class="zap">
+      <div class="zap-top"><div class="av">D</div><div>Dompapel<small id="simNum"></small></div></div>
+      <div class="zap-corpo"><span class="ex">Pedido de exemplo</span><div class="bolha" id="bolha"></div></div>
+    </div>
+    <p class="nota">É assim que o pedido chega para a loja: pronto, com itens, valores e entrega, sem ninguém precisar perguntar de novo.</p>
+  </div>
+  <div class="sac-pe">
+    <a class="enviar" id="real" target="_blank" rel="noopener">Sou cliente: enviar de verdade</a>
+    <button class="sec-btn" data-fecha>Voltar e editar</button>
+  </div>
+</aside>
+
+<!-- Painel da prévia: a única conversa com a dona -->
+<aside class="folha painel" id="painel" aria-label="Sobre esta prévia">
+  <div class="puxador"></div>
+  <div class="sac-cab"><h2>Sobre esta prévia</h2>
+    <button class="fechar" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sac-corpo">
+    <p>Esta prévia foi montada pela Foxer com o perfil público da Dompapel no Instagram (bio e as 6 fotos mais recentes da grade), lido em 17/12/2026.</p>
+    <h3>Para deixar pronta, faltam estas respostas</h3>
+    <ol><li>Quais modelos vocês mais vendem? Com 10 a 20 fotos dos temas mais pedidos, a página vira o catálogo completo.</li><li>Os preços ficam na página ou só no WhatsApp? Se preferirem, deixo &quot;sob consulta&quot;, como está.</li><li>Com quantos dias de antecedência da festa a cliente deve pedir?</li><li>Como a cliente recebe: retira em Guarulhos, vocês entregam ou enviam? Como cobram o frete?</li><li>Quais formas de pagamento vocês aceitam no pedido pelo WhatsApp?</li></ol>
+  </div>
+  <div class="sac-pe">
+    <a class="enviar" href="https://previas-sinal.joao-jleite3.workers.dev/w?s=dompapel&amp;t=Oi%2C%20Jo%C3%A3o%21%20Vi%20a%20pr%C3%A9via%20da%20Dompapel%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Quero este site</a>
+    <p>Foxer · sites para quem vende pelo WhatsApp</p>
+  </div>
+</aside>
+
+<div class="veu" id="veu"></div>
+<div class="barra"><button id="barraBtn"></button></div>
+
+<script>
+// Dados reais da loja, gerados por montar.py a partir do fatos.json (cada item tem fonte lá)
+const D={"nome": "Dompapel", "selo": "D", "ola": "Olá, Dompapel! Quero encomendar:", "antecedencia": 1, "dataRot": "Data da festa", "fim": "Tema, nome e idade: ", "unidades": [{"id": "gru", "nome": "Guarulhos/SP", "num": "5511982348485", "exibir": "(11) 98234-8485"}], "cats": [{"id": "topos", "nome": "Topos de bolo", "sub": "Com o nome e o tema da festa"}, {"id": "papelaria", "nome": "Papelaria", "sub": "Agendas e papelaria da festa"}], "prods": [{"id": "topo-jardim", "cat": "topos", "grupo": null, "nome": "Topo de bolo infantil", "desc": "Tema jardim, com o nome e a idade", "preco": null, "vars": null, "un": "un", "frete": false, "ret": false, "foto": "02.jpg", "pos": "50% 50%", "dest": 1, "min": null}, {"id": "topo-baby", "cat": "topos", "grupo": null, "nome": "Topo de chá de bebê", "desc": "Ursinhos, balões e cubos BABY", "preco": null, "vars": null, "un": "un", "frete": false, "ret": false, "foto": "01.jpg", "pos": "50% 50%", "dest": 2, "min": null}, {"id": "topo-flores", "cat": "topos", "grupo": null, "nome": "Topo com flores de papel", "desc": "Nome e idade em dourado, com rosas de papel", "preco": null, "vars": null, "un": "un", "frete": false, "ret": false, "foto": "03.jpg", "pos": "50% 50%", "dest": 3, "min": null}, {"id": "topo-leques", "cat": "topos", "grupo": null, "nome": "Topo com leques de papel", "desc": "Leques, flores e o nome no medalhão", "preco": null, "vars": null, "un": "un", "frete": false, "ret": false, "foto": "05.jpg", "pos": "50% 50%", "dest": 4, "min": null}, {"id": "topo-tema", "cat": "topos", "grupo": null, "nome": "Topo no tema da festa", "desc": "Personagens, nome e idade", "preco": null, "vars": null, "un": "un", "frete": false, "ret": false, "foto": "06.jpg", "pos": "50% 50%", "dest": 5, "min": null}, {"id": "agenda-2027", "cat": "papelaria", "grupo": null, "nome": "Agenda personalizada 2027", "desc": "Capa com o nome", "preco": null, "vars": null, "un": "un", "frete": false, "ret": false, "foto": "04.jpg", "pos": "50% 50%", "dest": 6, "min": null}, {"id": "papelaria-festa", "cat": "papelaria", "grupo": null, "nome": "Papelaria personalizada da festa", "desc": "Conte o tema e a quantidade no pedido", "preco": null, "vars": null, "un": "un", "frete": false, "ret": false, "foto": null, "pos": "50% 50%", "dest": 0, "min": null}], "modos": [{"v": "combinar", "nome": "Retirada ou entrega", "sub": "a combinar", "frete": "a combinar", "msg": "Retirada ou entrega: a combinar", "pergunta": "Como faço para receber?"}], "periodos": null};
+
+const $=s=>document.querySelector(s);
+// preço nulo = loja não publica preço: aparece "sob consulta" e o valor é combinado no WhatsApp
+const brl=v=>v==null||isNaN(v)?"sob consulta":v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P=Object.fromEntries(D.prods.map(p=>[p.id,p]));
+const est={unid:D.unidades[0],modo:D.modos[0].v,periodo:D.periodos?D.periodos[0].v:null,sac:{},vsel:{}};
+const vi=p=>est.vsel[p.id]||0;
+const precoDe=(p,i)=>p.vars?p.vars[i??vi(p)].preco:p.preco;
+const chave=p=>p.vars?p.id+"|"+vi(p):p.id;
+const mais='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const sufixo=p=>precoDe(p)==null?"":(p.un==="kg"?" <small>/kg</small>":"")+(p.frete?" <small>+ frete</small>":"");
+const precoTxt=p=>p.vars&&p.vars.length>1&&!p.preco?"a partir de "+brl(Math.min(...p.vars.map(v=>v.preco))):brl(precoDe(p));
+
+// ---------- Mais pedidas (só itens com foto real) ----------
+function desenhaCarro(){
+  const ps=D.prods.filter(p=>p.foto&&p.dest).sort((a,b)=>a.dest-b.dest);
+  if(!ps.length){$("#destBox").style.display="none";return}
+  $("#carro").innerHTML=ps.map(p=>`<div class="card"><div class="ft"><img src="fotos/${p.foto}" alt="${esc(p.nome)}" style="object-position:${p.pos||"50% 60%"}" loading="lazy">
+    <button class="mais" data-add="${p.id}" aria-label="Adicionar ${esc(p.nome)}"></button></div>
+    <h3>${esc(p.nome)}</h3><div class="pr">${brl(precoDe(p))}${sufixo(p)}</div></div>`).join("");
+}
+// ---------- Lista ----------
+function desenhaLista(filtro=""){
+  const f=filtro.trim().toLowerCase();
+  let total=0,html="",abas="";
+  D.cats.forEach(c=>{
+    const ps=D.prods.filter(p=>p.cat===c.id&&(!f||(p.nome+" "+(p.desc||"")+" "+c.nome+" "+(p.grupo||"")).toLowerCase().includes(f)));
+    if(!ps.length)return; total+=ps.length;
+    abas+=`<button class="aba" data-alvo="sec-${c.id}">${c.nome}</button>`;
+    let g=null,lis="";
+    ps.forEach(p=>{
+      if(p.grupo&&p.grupo!==g){g=p.grupo;lis+=`</ul><p class="grupo">${esc(g)}</p><ul class="lista">`}
+      const sel=p.vars&&p.vars.length?`<select class="vsel" data-v="${p.id}" aria-label="Opção de ${esc(p.nome)}">${p.vars.map((v,i)=>`<option value="${i}" ${i===vi(p)?"selected":""}>${esc(v.nome)} · ${brl(v.preco)}</option>`).join("")}</select>`:"";
+      const btn=`<button class="mais" data-add="${p.id}" aria-label="Adicionar ${esc(p.nome)}"></button>`;
+      lis+=`<li class="item${p.foto?"":" sem"}"><div class="item-txt"><h3>${esc(p.nome)}</h3>${p.desc?`<p class="desc">${esc(p.desc)}</p>`:""}${sel}
+        <div class="preco">${brl(precoDe(p))}${sufixo(p)}</div></div>`+
+        (p.foto?`<div class="thumb"><img src="fotos/${p.foto}" alt="${esc(p.nome)}" style="object-position:${p.pos||"50% 60%"}" loading="lazy">${btn}</div>`:btn)+`</li>`;
+    });
+    html+=`<section class="sec" id="sec-${c.id}"><h2>${c.nome}</h2>${c.sub?`<p class="sub">${c.sub}</p>`:""}<ul class="lista">${lis}</ul></section>`;
+  });
+  $("#secoes").innerHTML=html.replace(/<ul class="lista"><\/ul>/g,""); $("#abas").innerHTML=abas;
+  $("#vazio").style.display=total?"none":"block";
+  $("#abas").style.display=total?"flex":"none";
+  marcaBotoes(); observaAbas();
+}
+function marcaBotoes(){
+  document.querySelectorAll("[data-add]").forEach(b=>{
+    const p=P[b.dataset.add];
+    const q=Object.values(est.sac).filter(it=>it.p.id===p.id).reduce((s,it)=>s+it.q,0);
+    b.classList.toggle("tem",q>0); b.innerHTML=q>0?q:mais;
+  });
+}
+let obs;
+function observaAbas(){
+  obs&&obs.disconnect();
+  const abas=[...document.querySelectorAll(".aba")];
+  abas[0]&&abas[0].classList.add("on");
+  abas.forEach(a=>a.onclick=()=>document.getElementById(a.dataset.alvo).scrollIntoView({behavior:"smooth"}));
+  obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){abas.forEach(a=>{const on=a.dataset.alvo===e.target.id;a.classList.toggle("on",on);if(on)a.scrollIntoView({block:"nearest",inline:"center"})})}}),{rootMargin:"-120px 0px -65% 0px"});
+  document.querySelectorAll(".sec").forEach(s=>obs.observe(s));
+}
+// ---------- Sacola ----------
+function adiciona(id){const p=P[id],k=chave(p);est.sac[k]=est.sac[k]||{p,vi:vi(p),q:0};est.sac[k].q+=(est.sac[k].q===0&&p.min)?p.min:1;atualiza()}
+function muda(k,d){const it=est.sac[k];if(!it)return;it.q+=d;if(it.q<=0||(it.p.min&&it.q<it.p.min&&d<0))delete est.sac[k];atualiza()}
+const itens=()=>Object.entries(est.sac);
+const subtotal=()=>itens().reduce((s,[,it])=>s+(precoDe(it.p,it.vi)||0)*it.q,0);
+const temConsulta=()=>itens().some(([,it])=>precoDe(it.p,it.vi)==null);
+const valor=it=>{const v=precoDe(it.p,it.vi);return v==null?"preço a combinar":brl(v*it.q)};
+const nomeItem=it=>it.p.nome+(it.p.vars?" ("+it.p.vars[it.vi].nome+")":"")+(it.p.un==="kg"?" (kg)":"");
+const modoAtual=()=>D.modos.find(m=>m.v===est.modo);
+function desconto(){const m=modoAtual();return m.desc?itens().reduce((s,[,it])=>s+(it.p.ret?precoDe(it.p,it.vi)*it.q*m.desc:0),0):0}
+function atualiza(){
+  const qt=itens().reduce((s,[,it])=>s+it.q,0),sub=subtotal(),desc=desconto(),m=modoAtual();
+  $("#badge").textContent=qt;$("#badge").classList.toggle("on",qt>0);
+  $("#itensSac").innerHTML=qt?itens().map(([k,it])=>`<div class="linha-s">${it.p.foto?`<img class="im" src="fotos/${it.p.foto}" alt="">`:`<div class="im">${esc(D.selo)}</div>`}
+     <div><div class="n">${esc(nomeItem(it))}</div><div class="p">${brl(precoDe(it.p,it.vi))}${it.p.min?` · mín. ${it.p.min}`:""}</div></div>
+     <div class="passo"><button data-m="${k}" data-d="-1" aria-label="Tirar um">−</button><span>${it.q}</span><button data-m="${k}" data-d="1" aria-label="Pôr mais um">+</button></div></div>`).join("")
+    :`<div class="sac-vazia">Sua sacola está vazia.<br>Toque no + de um item para começar.</div>`;
+  $("#totais").innerHTML=qt?`<div><span>Subtotal</span><span>${brl(sub)}</span></div>`+
+    (desc?`<div><span>${esc(m.descRot)}</span><span>− ${brl(desc)}</span></div>`:"")+
+    (m.frete?`<div><span>Entrega</span><span>${esc(m.frete)}</span></div>`:"")+
+    (temConsulta()?`<div><span>Itens sob consulta</span><span>preço no WhatsApp</span></div>`:"")+`<div class="t"><span>Total</span><span>${sub?brl(sub-desc):"a combinar"}${m.frete&&sub?" + frete":""}</span></div>`:"";
+  $("#campoPeriodo").style.display=(D.periodos&&m.periodo)?"block":"none";
+  $("#enviar").disabled=!qt;
+  $("#paraQuem").textContent=`Vai para ${D.unidades.length>1?"a unidade "+est.unid.nome:D.nome} · ${est.unid.exibir}`;
+  document.querySelector(".barra").classList.toggle("on",qt>0);
+  if(qt)$("#barraBtn").innerHTML=`<span class="qt">${qt}</span><span>Ver sacola</span><span>${sub?brl(sub-desc):"a combinar"}</span>`;
+  marcaBotoes();
+}
+function mensagem(){
+  const sub=subtotal(),desc=desconto(),m=modoAtual();
+  const dv=$("#data").value?$("#data").value.split("-").reverse().join("/"):"a combinar";
+  let t=D.ola+"\n\n"+itens().map(([,it])=>`• ${it.q}x ${nomeItem(it)} — ${valor(it)}`).join("\n");
+  if(sub)t+=`\n\nSubtotal: ${brl(sub)}`;else t+="\n";t+=""+(desc?`\n${m.descRot}: − ${brl(desc)}`:"");
+  t+=`\n${m.msg}`+(D.unidades.length>1&&m.periodo?`\nRegião: ${est.unid.nome}`:"")+`\nData: ${dv}`;
+  if(D.periodos&&m.periodo)t+=` · ${D.periodos.find(p=>p.v===est.periodo).msg}`;
+  if(m.pergunta)t+=`\n${m.pergunta}`;
+  if(D.fim)t+=`\n${D.fim}`;
+  return t;
+}
+const abre=id=>{$("#"+id).classList.add("on");$("#veu").classList.add("on")};
+const fechaTudo=()=>{document.querySelectorAll(".sacola,.folha").forEach(x=>x.classList.remove("on"));$("#veu").classList.remove("on")};
+function enviar(){
+  const t=mensagem(),h=new Date();
+  $("#bolha").innerHTML=esc(t)+`<time>${String(h.getHours()).padStart(2,"0")}:${String(h.getMinutes()).padStart(2,"0")}</time>`;
+  $("#simNum").textContent=est.unid.exibir;
+  $("#real").href=`https://wa.me/${est.unid.num}?text=${encodeURIComponent(t)}`;
+  document.querySelector("#sacola").classList.remove("on");
+  abre("sim");
+}
+// ---------- Eventos ----------
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]");if(a){adiciona(a.dataset.add);return}
+  const m=e.target.closest("[data-m]");if(m){muda(m.dataset.m,+m.dataset.d);return}
+  if(e.target.closest("[data-fecha]")){fechaTudo();return}
+  const it=e.target.closest(".item h3,.item .desc");if(it)it.closest(".item").classList.toggle("aberto");
+});
+document.addEventListener("change",e=>{const s=e.target.closest(".vsel");if(s){est.vsel[s.dataset.v]=+s.value;const p=P[s.dataset.v];s.closest(".item").querySelector(".preco").innerHTML=brl(precoDe(p))+sufixo(p);marcaBotoes()}});
+$("#modo").innerHTML=D.modos.map((m,i)=>`<button data-v="${m.v}" class="${i?"":"on"}"><b>${m.nome}</b><span>${m.sub}</span></button>`).join("");
+if(D.modos.length<2)$("#campoModo").style.display="none";
+if(D.periodos)$("#periodo").innerHTML=D.periodos.map((p,i)=>`<button data-v="${p.v}" class="${i?"":"on"}"><b>${p.nome}</b><span>${p.sub}</span></button>`).join("");
+["modo","periodo"].forEach(g=>$("#"+g).addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  $("#"+g).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+  est[g]=b.dataset.v;atualiza();
+}));
+$("#barraBtn").onclick=()=>abre("sacola");
+$("#abrirTopo").onclick=()=>{if(innerWidth<1024)abre("sacola")};
+$("#abrePainel").onclick=()=>abre("painel");
+$("#veu").onclick=fechaTudo;
+$("#enviar").onclick=enviar;
+$("#busca").addEventListener("input",e=>desenhaLista(e.target.value));
+$("#regiao").innerHTML=D.unidades.map(u=>`<option value="${u.id}">${u.nome}</option>`).join("");
+$("#regiaoNome").textContent=est.unid.nome;
+if(D.unidades.length<2){$("#regiaoBox").classList.add("uma");$("#regiao").style.display="none"}
+$("#regiao").onchange=e=>{est.unid=D.unidades.find(u=>u.id===e.target.value);$("#regiaoNome").textContent=est.unid.nome;atualiza()};
+$("#unid").innerHTML=D.unidades.map(u=>`<a href="https://wa.me/${u.num}" target="_blank" rel="noopener">${D.unidades.length>1?u.nome:"WhatsApp"}<span>${u.exibir}</span></a>`).join("");
+const am=new Date(Date.now()+(D.antecedencia||1)*864e5);$("#data").min=am.toISOString().slice(0,10);
+if(D.dataRot)$("#dataRot").textContent=D.dataRot;
+desenhaCarro();desenhaLista();atualiza();
+</script>
+<script>// visita: só no endereço público e nunca em teste (?nt=1)
+if(/github\.io$/.test(location.hostname)&&!/[?&]nt=1/.test(location.search)&&navigator.sendBeacon)navigator.sendBeacon('https://previas-sinal.joao-jleite3.workers.dev/v?s=dompapel');</script>
+</body>
+</html>
